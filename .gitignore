@@ -1,0 +1,44 @@
+# ---- Build output ----
+# Case variants so it works on case-sensitive checkouts too.
+[Bb]in/
+[Oo]bj/
+dist/
+publish/
+artifacts/
+*.binlog
+msbuild.log
+
+# ---- NuGet ----
+*.nupkg
+*.snupkg
+.nuget/
+project.lock.json
+project.fragment.lock.json
+
+# ---- Test output ----
+[Tt]est[Rr]esults/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+
+# ---- IDE / editor ----
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs
+*.swp
+*~
+
+# ---- Claude Code (local-only state; shared config can still be committed) ----
+.claude/settings.local.json
+.claude/*.lock
+.claude/scheduled_tasks.lock
+
+# ---- OS cruft ----
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini

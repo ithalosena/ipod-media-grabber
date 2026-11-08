@@ -1,0 +1,76 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Coherent gel/aero icon set (24x24), the pill tab theme, and extra accents. -->
+
+  <!-- icon geometries -->
+  <StreamGeometry x:Key="IconGear">M19.14 12.94c.04-.3.06-.62.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.49.49 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.39.3.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58ZM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2Z</StreamGeometry>
+  <StreamGeometry x:Key="IconFolder">M3.5 6.5a1.5 1.5 0 0 1 1.5-1.5h3.8l2 2h8.2a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5Z</StreamGeometry>
+  <StreamGeometry x:Key="IconAdd">M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7Z</StreamGeometry>
+  <StreamGeometry x:Key="IconDownload">M11 3h2v8h3.2L12 15.5 7.8 11H11Zm-6 15h14v2H5Z</StreamGeometry>
+  <StreamGeometry x:Key="IconClose">M6 7.4 7.4 6 12 10.6 16.6 6 18 7.4 13.4 12 18 16.6 16.6 18 12 13.4 7.4 18 6 16.6 10.6 12Z</StreamGeometry>
+  <StreamGeometry x:Key="IconTrash">M9 4h6l1 2h4v2H4V6h4Zm-2 5h10l-1 11H8Z</StreamGeometry>
+  <StreamGeometry x:Key="IconNote">M10 5.2 19 3.3V6.4l-9 1.9ZM10 5.2V15a3 3 0 1 1-2-2.82V7.2Zm9-1.9v9.1a3 3 0 1 1-2-2.82V5.5Z</StreamGeometry>
+  <StreamGeometry x:Key="IconBook">M11.4 5.4C10.2 4.6 8.6 4.2 6.8 4.2c-1 0-2 .12-2.8.33v13.1c.8-.2 1.8-.33 2.8-.33 1.8 0 3.4.4 4.6 1.2Zm1.2 0v13.1c1.2-.8 2.8-1.2 4.6-1.2 1 0 2 .12 2.8.33V4.53c-.8-.21-1.8-.33-2.8-.33-1.8 0-3.4.4-4.6 1.2Z</StreamGeometry>
+
+  <!-- empty-queue disc highlight -->
+  <RadialGradientBrush x:Key="DiscFaceBrush" Center="38%,32%" GradientOrigin="38%,32%" RadiusX="75%" RadiusY="75%">
+    <GradientStop Offset="0" Color="#3A3FE0FF" />
+    <GradientStop Offset="0.45" Color="#14123042" />
+    <GradientStop Offset="1" Color="#220A1A26" />
+  </RadialGradientBrush>
+  <LinearGradientBrush x:Key="DiscSheenBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Offset="0" Color="#66EAFBFF" />
+    <GradientStop Offset="0.35" Color="#10EAFBFF" />
+    <GradientStop Offset="1" Color="#00EAFBFF" />
+  </LinearGradientBrush>
+
+  <!-- diagonal depth sheen laid over glass cards -->
+  <LinearGradientBrush x:Key="GlassDepthBrush" StartPoint="0%,0%" EndPoint="35%,100%">
+    <GradientStop Offset="0" Color="#12FFFFFF" />
+    <GradientStop Offset="0.5" Color="#00FFFFFF" />
+    <GradientStop Offset="1" Color="#0C000000" />
+  </LinearGradientBrush>
+
+  <!-- ===================== pill tab (RadioButton) ===================== -->
+  <ControlTheme x:Key="TabPill" TargetType="RadioButton">
+    <Setter Property="Foreground" Value="{DynamicResource TextSoftBrush}" />
+    <Setter Property="FontFamily" Value="{StaticResource AeroFontFamily}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Padding" Value="18,8" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Border x:Name="Pill" CornerRadius="{StaticResource PillRadius}" Background="Transparent">
+            <Border.Transitions>
+              <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.15" />
+              </Transitions>
+            </Border.Transitions>
+          </Border>
+          <ContentPresenter Content="{TemplateBinding Content}" Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ Border#Pill">
+      <Setter Property="Background" Value="#16FFFFFF" />
+    </Style>
+    <Style Selector="^:checked /template/ Border#Pill">
+      <Setter Property="Background" Value="{DynamicResource BtnAccentBrush}" />
+      <Setter Property="BoxShadow" Value="0 0 18 -2 #6018E0FF" />
+    </Style>
+    <Style Selector="^:checked">
+      <Setter Property="Foreground" Value="{DynamicResource BtnAccentTextBrush}" />
+    </Style>
+  </ControlTheme>
+
+  <!-- icon-only button (gear, transport) -->
+  <ControlTheme x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="Padding" Value="9" />
+    <Setter Property="MinWidth" Value="0" />
+  </ControlTheme>
+
+</ResourceDictionary>

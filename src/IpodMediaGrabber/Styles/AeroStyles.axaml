@@ -1,0 +1,145 @@
+﻿<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Typography, lists, tabs, expander. Two weights only: SemiBold + Normal.
+       Brushes are DynamicResource so they follow the active variant. -->
+
+  <!-- body -->
+  <Style Selector="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource AeroFontFamily}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+
+  <!-- hero / card title -->
+  <Style Selector="TextBlock.h1">
+    <Setter Property="FontSize" Value="18" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+  </Style>
+
+  <!-- section label (groups) -->
+  <Style Selector="TextBlock.sectiontitle">
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+  </Style>
+
+  <!-- caption (small label over an input/group) -->
+  <Style Selector="TextBlock.caption">
+    <Setter Property="Foreground" Value="{DynamicResource TextSoftBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="11" />
+  </Style>
+
+  <!-- hint / secondary -->
+  <Style Selector="TextBlock.hint">
+    <Setter Property="Foreground" Value="{DynamicResource TextHintBrush}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+
+  <Style Selector="TextBlock.error">
+    <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+
+  <Style Selector="TextBox">
+    <Setter Property="FontFamily" Value="{StaticResource AeroFontFamily}" />
+  </Style>
+  <Style Selector="ComboBox">
+    <Setter Property="FontFamily" Value="{StaticResource AeroFontFamily}" />
+  </Style>
+
+  <!-- gel icons inside controls -->
+  <Style Selector="PathIcon">
+    <Setter Property="Width" Value="18" />
+    <Setter Property="Height" Value="18" />
+  </Style>
+
+  <Style Selector="ListBox">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="4" />
+  </Style>
+  <Style Selector="ListBoxItem">
+    <Setter Property="CornerRadius" Value="9" />
+    <Setter Property="Padding" Value="8,6" />
+    <Setter Property="Margin" Value="0,2" />
+  </Style>
+
+  <Style Selector="CheckBox">
+    <Setter Property="FontFamily" Value="{StaticResource AeroFontFamily}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+  </Style>
+
+  <!-- collapsible sections (Opções avançadas, Log) -->
+  <Style Selector="Expander">
+    <Setter Property="FontFamily" Value="{StaticResource AeroFontFamily}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="Expander /template/ ToggleButton">
+    <Setter Property="Foreground" Value="{DynamicResource TextSoftBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+
+  <!-- tooltip glass -->
+  <Style Selector="ToolTip">
+    <Setter Property="Background" Value="{DynamicResource ToolTipBackgroundBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassStrokeBrush}" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="MaxWidth" Value="360" />
+    <Setter Property="FontFamily" Value="{StaticResource AeroFontFamily}" />
+  </Style>
+
+  <!-- menu flyout (gear) -->
+  <Style Selector="MenuItem">
+    <Setter Property="FontFamily" Value="{StaticResource AeroFontFamily}" />
+  </Style>
+
+  <!-- row resize handles (input / queue / log): a subtle centered grip -->
+  <Style Selector="GridSplitter">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Height" Value="14" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Cursor" Value="SizeNorthSouth" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}">
+          <Border Name="Grip" Width="44" Height="4" CornerRadius="2"
+                  HorizontalAlignment="Center" VerticalAlignment="Center"
+                  Background="{DynamicResource GlassStrokeBrush}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="GridSplitter:pointerover /template/ Border#Grip">
+    <Setter Property="Background" Value="{DynamicResource AccentTextBrush}" />
+    <Setter Property="Width" Value="60" />
+  </Style>
+
+  <!-- subtle sweeping sheen over an active progress bar (download / convert) -->
+  <Style Selector="Border.shimmer">
+    <Setter Property="Background">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+        <GradientStop Offset="0" Color="#00FFFFFF" />
+        <GradientStop Offset="0.5" Color="#5AFFFFFF" />
+        <GradientStop Offset="1" Color="#00FFFFFF" />
+      </LinearGradientBrush>
+    </Setter>
+    <Setter Property="RenderTransform" Value="translateX(0px)" />
+    <Style.Animations>
+      <Animation Duration="0:0:1.5" IterationCount="Infinite" Easing="SineEaseInOut">
+        <KeyFrame Cue="0%"><Setter Property="TranslateTransform.X" Value="-80" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="TranslateTransform.X" Value="560" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+</Styles>

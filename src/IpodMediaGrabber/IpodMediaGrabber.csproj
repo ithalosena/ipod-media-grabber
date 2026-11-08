@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- net10.0: AudibleApi (rmcrackan) is only published for net10.0 since v10.x. See README. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ipod-media-grabber</AssemblyName>
+    <RootNamespace>IpodMediaGrabber</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
+    <Version>1.0.0</Version>
+    <Product>iPod Media Grabber</Product>
+    <Copyright>GPL-3.0-or-later</Copyright>
+    <!-- CommunityToolkit field-based [ObservableProperty]: fine without WinRT/AOT -->
+    <NoWarn>$(NoWarn);MVVMTK0045</NoWarn>
+    <!-- no SourceLink warnings when building outside a git checkout -->
+    <EnableSourceControlManagerQueries Condition="!Exists('$(MSBuildThisFileDirectory)..\..\.git')">false</EnableSourceControlManagerQueries>
+    <EnableSourceLink Condition="!Exists('$(MSBuildThisFileDirectory)..\..\.git')">false</EnableSourceLink>
+  </PropertyGroup>
+
+  <!-- dotnet publish -c Release -r <rid> produces a self-contained single-file app -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- app/window icons bundled as Avalonia resources (window + taskbar at runtime) -->
+    <AvaloniaResource Include="Assets\icon.png" />
+    <AvaloniaResource Include="Assets\icon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.5" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.5" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.5" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.5" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <!-- Libation's open-source building blocks (GPL-3.0) -->
+    <PackageReference Include="AudibleApi" Version="14.1.2" />
+    <PackageReference Include="AAXClean" Version="3.1.1" />
+    <!-- transitively pulled by AudibleApi; referenced directly for the OS secret store (DPAPI/Keychain/libsecret) -->
+    <PackageReference Include="Dinah.Core" Version="11.0.1.1" />
+  </ItemGroup>
+
+</Project>

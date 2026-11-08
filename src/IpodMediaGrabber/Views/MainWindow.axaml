@@ -1,0 +1,344 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:IpodMediaGrabber.ViewModels"
+        xmlns:jobs="using:IpodMediaGrabber.Jobs"
+        xmlns:conv="using:IpodMediaGrabber.Converters"
+        x:Class="IpodMediaGrabber.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="iPod Media Grabber"
+        Icon="/Assets/icon.png"
+        Width="1120" Height="860" MinWidth="820" MinHeight="620"
+        FontFamily="{StaticResource AeroFontFamily}"
+        Background="{DynamicResource AeroBaseBrush}"
+        WindowStartupLocation="CenterScreen">
+
+  <Panel>
+    <!-- ============ decorative backdrop (ONE element; dial with AeroBackdropIntensity) ============ -->
+    <Panel Opacity="{DynamicResource AeroBackdropIntensity}" IsHitTestVisible="False">
+      <Border Background="{DynamicResource AeroSkyBrush}" />
+      <Border Background="{DynamicResource AeroSunBrush}" />
+      <Ellipse Width="320" Height="320" Fill="{DynamicResource BokehCyanBrush}"
+               HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-70,-60,0,0">
+        <Ellipse.Effect><BlurEffect Radius="55" /></Ellipse.Effect>
+      </Ellipse>
+      <Ellipse Width="240" Height="240" Fill="{DynamicResource BokehLimeBrush}"
+               HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-40,-50">
+        <Ellipse.Effect><BlurEffect Radius="50" /></Ellipse.Effect>
+      </Ellipse>
+      <Ellipse Width="180" Height="180" Fill="{DynamicResource BokehCyanBrush}"
+               HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,40,120,0">
+        <Ellipse.Effect><BlurEffect Radius="42" /></Ellipse.Effect>
+      </Ellipse>
+      <Ellipse Width="140" Height="140" Fill="{DynamicResource BokehLimeBrush}"
+               HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="180,0,0,-30">
+        <Ellipse.Effect><BlurEffect Radius="38" /></Ellipse.Effect>
+      </Ellipse>
+      <Ellipse Width="84" Height="84" Fill="{DynamicResource BubbleBrush}"
+               HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,150,70,0" Opacity="0.9" />
+      <Ellipse Width="40" Height="40" Fill="{DynamicResource BubbleBrush}"
+               HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,120,185,0" Opacity="0.8" />
+      <Ellipse Width="28" Height="28" Fill="{DynamicResource BubbleBrush}"
+               HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="92,0,0,120" Opacity="0.75" />
+    </Panel>
+
+    <!-- ============ content ============ -->
+    <!-- Rows: top bar · output · input card (content-sized) · splitter · queue (fills) · splitter · log.
+         The input card stays at its content height and the queue absorbs the free space; the two
+         GridSplitters let the user rebalance input/queue and queue/log by hand. -->
+    <Grid Margin="16">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />                  <!-- 0 top bar -->
+        <RowDefinition Height="Auto" />                  <!-- 1 output folder -->
+        <RowDefinition Height="Auto" MinHeight="96" />   <!-- 2 input card (content-sized, not stretched) -->
+        <RowDefinition Height="Auto" />                  <!-- 3 splitter: input / queue -->
+        <RowDefinition Height="*" MinHeight="150" />     <!-- 4 queue (fills remaining space) -->
+        <RowDefinition Height="Auto" />                  <!-- 5 splitter: queue / log -->
+        <RowDefinition Height="Auto" />                  <!-- 6 log -->
+      </Grid.RowDefinitions>
+
+      <!-- ===== Row 0: slim top bar — tabs left, gear menu right ===== -->
+      <ContentControl Grid.Row="0" Theme="{StaticResource GlassCard}" Padding="8" Margin="0,0,0,12">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="4">
+            <RadioButton Theme="{StaticResource TabPill}" GroupName="tabs" Content="Música"
+                         IsChecked="{Binding SelectedTab, Converter={x:Static conv:EqualsConverter.Instance}, ConverterParameter=0, Mode=TwoWay}" />
+            <RadioButton Theme="{StaticResource TabPill}" GroupName="tabs" Content="Audiolivro"
+                         IsChecked="{Binding SelectedTab, Converter={x:Static conv:EqualsConverter.Instance}, ConverterParameter=1, Mode=TwoWay}" />
+          </StackPanel>
+
+          <Button Grid.Column="2" Theme="{StaticResource IconButton}" ToolTip.Tip="Mais opções">
+            <PathIcon Data="{StaticResource IconGear}" Foreground="{DynamicResource AccentTextBrush}" />
+            <Button.Flyout>
+              <MenuFlyout>
+                <MenuItem Header="Dados do app" Command="{Binding OpenDataFolderCommand}">
+                  <MenuItem.Icon><PathIcon Data="{StaticResource IconFolder}" Width="16" Height="16" /></MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="Atualizar yt-dlp" Command="{Binding Music.UpdateYtDlpCommand}">
+                  <MenuItem.Icon><PathIcon Data="{StaticResource IconDownload}" Width="16" Height="16" /></MenuItem.Icon>
+                </MenuItem>
+                <Separator />
+                <MenuItem Header="Alternar tema (escuro / claro)" Click="OnToggleTheme" />
+              </MenuFlyout>
+            </Button.Flyout>
+          </Button>
+        </Grid>
+      </ContentControl>
+
+      <!-- ===== Row 1: compact output folder ===== -->
+      <ContentControl Grid.Row="1" Theme="{StaticResource GlassWell}" Padding="10,6" Margin="0,0,0,12">
+        <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+          <PathIcon Grid.Column="0" Data="{StaticResource IconFolder}" Width="15" Height="15" Margin="2,0,8,0"
+                    Foreground="{DynamicResource TextHintBrush}" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="1" Text="Pasta de saída" Classes="caption" VerticalAlignment="Center" Margin="0,0,10,0" />
+          <TextBlock Grid.Column="2" Text="{Binding OutputFolder}" Classes="hint" VerticalAlignment="Center"
+                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" ToolTip.Tip="{Binding OutputFolder}" />
+          <Button Grid.Column="3" Content="Escolher…" Command="{Binding ChooseFolderCommand}" Padding="12,5" FontSize="12" />
+        </Grid>
+      </ContentControl>
+
+      <!-- ===== Row 2: content host (section switches with the tabs) ===== -->
+      <Panel Grid.Row="2">
+
+        <!-- ==== MÚSICA (hero) ==== -->
+        <ContentControl Theme="{StaticResource GlassCard}" Padding="24"
+                        IsVisible="{Binding SelectedTab, Converter={x:Static conv:EqualsConverter.Instance}, ConverterParameter=0}">
+            <StackPanel Spacing="16" VerticalAlignment="Top" DataContext="{Binding Music}" x:DataType="vm:MusicTabViewModel">
+              <TextBlock Classes="h1" Text="YouTube / YouTube Music → MP3 320 kbps" />
+              <TextBlock Classes="hint"
+                         Text="Cole o link de uma música, vídeo ou playlist — o tipo é detectado sozinho."
+                         ToolTip.Tip="Saída: MP3 320 kbps (ID3v2.3) com capa quadrada, título, artista, álbum, nº da faixa (em playlist) e ano. Playlist vira subpasta; item único vai direto na pasta de saída. Link de música aberto dentro de playlist (watch?v=…&amp;list=…) baixa só a música; para a playlist inteira use o link …/playlist?list=…" />
+
+              <!-- hero input + primary action -->
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <Border Grid.Column="0" CornerRadius="{StaticResource ControlRadius}" BoxShadow="0 0 24 -4 #3A28E6FF">
+                  <TextBox Text="{Binding Url}" FontSize="14" MinHeight="48" VerticalContentAlignment="Center"
+                           PlaceholderText="https://www.youtube.com/watch?v=…   ou   https://music.youtube.com/playlist?list=…"
+                           AcceptsReturn="False">
+                    <TextBox.KeyBindings>
+                      <KeyBinding Gesture="Enter" Command="{Binding EnqueueCommand}" />
+                    </TextBox.KeyBindings>
+                  </TextBox>
+                </Border>
+                <Button Grid.Column="1" Classes="accent pill" Command="{Binding EnqueueCommand}" MinHeight="48">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <PathIcon Data="{StaticResource IconAdd}" Width="17" Height="17" Foreground="{DynamicResource BtnAccentTextBrush}" />
+                    <TextBlock Text="Adicionar à fila" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+              </Grid>
+
+              <TextBlock Classes="error" Text="{Binding ErrorText}"
+                         IsVisible="{Binding ErrorText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+              <!-- advanced options (collapsed) -->
+              <Expander Header="Opções avançadas" IsExpanded="False">
+                <ContentControl Theme="{StaticResource GlassWell}" Padding="14" Margin="0,8,0,0">
+                  <StackPanel Spacing="8">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                      <CheckBox IsChecked="{Binding UseCookies}" Content="Usar cookies do navegador" VerticalAlignment="Center" />
+                      <ComboBox ItemsSource="{Binding Browsers}" SelectedItem="{Binding CookieBrowser}" IsEnabled="{Binding UseCookies}" MinWidth="130" />
+                    </StackPanel>
+                    <TextBlock Classes="hint"
+                               Text="Para conteúdo que exige login (playlists privadas, restrição de idade, YouTube Music Premium). Use o navegador em que você está logado no YouTube. Dica: feche o navegador antes; no Windows, Chrome e Edge costumam bloquear a leitura dos cookies — o Firefox é o mais confiável." />
+                  </StackPanel>
+                </ContentControl>
+              </Expander>
+            </StackPanel>
+        </ContentControl>
+
+        <!-- ==== AUDIOLIVRO ==== -->
+        <ContentControl Theme="{StaticResource GlassCard}" Padding="24"
+                        IsVisible="{Binding SelectedTab, Converter={x:Static conv:EqualsConverter.Instance}, ConverterParameter=1}">
+          <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto" DataContext="{Binding Audiobook}" x:DataType="vm:AudiobookTabViewModel">
+            <TextBlock Grid.Row="0" Classes="h1" Text="Audible → M4B (sem DRM, com capítulos)" Margin="0,0,0,14" />
+
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
+              <TextBlock Text="Região" Classes="caption" VerticalAlignment="Center" Margin="0,0,2,0" />
+              <ComboBox ItemsSource="{Binding Locales}" SelectedItem="{Binding SelectedLocale}" IsEnabled="{Binding IsLoggedOut}" MinWidth="220">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate x:DataType="vm:LocaleOption">
+                    <TextBlock Text="{Binding Display}" />
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+              <Button Content="Entrar na Audible" Command="{Binding LoginCommand}" Classes="accent" />
+              <Button Content="Sair" Command="{Binding LogoutCommand}" />
+              <TextBlock Text="{Binding AccountStatus}" VerticalAlignment="Center" Margin="8,0,0,0" FontWeight="SemiBold" />
+              <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" Width="90" Height="10" VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock Grid.Row="2" Classes="error" Text="{Binding ErrorText}" Margin="0,0,0,10"
+                       IsVisible="{Binding ErrorText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+            <Grid Grid.Row="3" ColumnDefinitions="Auto,*,Auto,Auto,Auto" Margin="0,0,0,10" ColumnSpacing="8">
+              <Button Grid.Column="0" Content="Recarregar biblioteca" Command="{Binding LoadLibraryCommand}" />
+              <TextBox Grid.Column="1" Text="{Binding Filter}" PlaceholderText="Filtrar por título, autor, narrador ou série…" />
+              <Button Grid.Column="2" Content="Marcar visíveis" Command="{Binding SelectAllCommand}" />
+              <Button Grid.Column="3" Content="Desmarcar" Command="{Binding SelectNoneCommand}" />
+              <TextBlock Grid.Column="4" Text="{Binding LibraryStatus}" VerticalAlignment="Center" Margin="8,0,0,0" Classes="hint" />
+            </Grid>
+
+            <ContentControl Grid.Row="4" Theme="{StaticResource GlassWell}" Height="340">
+              <Panel>
+                <ListBox ItemsSource="{Binding Books}" SelectionMode="Single" Background="Transparent">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:BookItemViewModel">
+                      <Grid ColumnDefinitions="Auto,*">
+                        <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected}" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Margin="4,0,0,0">
+                          <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                          <TextBlock Text="{Binding Details}" Classes="hint" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                        </StackPanel>
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+                <StackPanel IsVisible="{Binding IsLoggedOut}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                            Spacing="6" MaxWidth="520" Margin="24">
+                  <PathIcon Data="{StaticResource IconBook}" Width="40" Height="40" HorizontalAlignment="Center"
+                            Foreground="{DynamicResource AccentTextBrush}" Opacity="0.7" />
+                  <TextBlock Text="Entre na sua conta Audible para listar sua biblioteca." Classes="sectiontitle"
+                             HorizontalAlignment="Center" TextAlignment="Center" />
+                  <TextBlock Classes="hint" TextAlignment="Center"
+                             Text="O login abre a página oficial da Amazon no seu navegador (senha, código de verificação e captcha são feitos lá); o app só guarda o token de acesso, nesta máquina." />
+                </StackPanel>
+              </Panel>
+            </ContentControl>
+
+            <StackPanel Grid.Row="5" Orientation="Horizontal" Spacing="12" Margin="0,12,0,0" VerticalAlignment="Center">
+              <Button Command="{Binding DownloadSelectedCommand}" Classes="accent pill">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <PathIcon Data="{StaticResource IconDownload}" Width="17" Height="17" Foreground="{DynamicResource BtnAccentTextBrush}" />
+                  <TextBlock VerticalAlignment="Center">
+                    <Run Text="Baixar selecionados (" /><Run Text="{Binding SelectedCount}" /><Run Text=")" />
+                  </TextBlock>
+                </StackPanel>
+              </Button>
+              <TextBlock Classes="hint" VerticalAlignment="Center" MaxWidth="560"
+                         Text="Saída: Audiolivros/&lt;Autor&gt;/&lt;Título&gt;.m4b — capítulos, capa, autor, série e gênero Audiobook (reconhecido como audiolivro pelo iTunes)." />
+            </StackPanel>
+          </Grid>
+        </ContentControl>
+      </Panel>
+
+      <!-- ===== Row 3: manual resize handle between the input card and the queue ===== -->
+      <GridSplitter Grid.Row="3" ResizeBehavior="PreviousAndNext" ResizeDirection="Rows"
+                    ToolTip.Tip="Arraste para ajustar o tamanho da fila" />
+
+      <!-- ===== Row 4: queue group (fills) ===== -->
+      <ContentControl Grid.Row="4" Theme="{StaticResource GlassCard}" Padding="16">
+        <Grid RowDefinitions="Auto,Auto,*,Auto">
+          <Grid Grid.Row="0" ColumnDefinitions="Auto,*">
+            <TextBlock Grid.Column="0" Classes="sectiontitle" Text="Fila" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Text="{Binding Queue.OverallText}" Classes="hint" HorizontalAlignment="Right"
+                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Margin="12,0,0,0" />
+          </Grid>
+          <ProgressBar Grid.Row="1" Value="{Binding Queue.OverallProgress}" Minimum="0" Maximum="100" Height="12" Margin="0,10" />
+
+          <ContentControl Grid.Row="2" Theme="{StaticResource GlassWell}" MinHeight="140">
+            <Panel>
+              <ListBox ItemsSource="{Binding Queue.Jobs}" Background="Transparent">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="jobs:Job">
+                    <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
+                      <!-- album art / kind icon -->
+                      <Border Grid.Column="0" Width="46" Height="46" CornerRadius="9" ClipToBounds="True"
+                              Background="#1FFFFFFF" BorderBrush="{DynamicResource GlassStrokeBrush}" BorderThickness="1" Margin="0,0,12,0">
+                        <Panel>
+                          <PathIcon Data="{StaticResource IconNote}" Width="22" Height="22" Foreground="{DynamicResource AccentTextBrush}"
+                                    IsVisible="{Binding Kind, Converter={x:Static conv:EqualsConverter.Instance}, ConverterParameter=Música}" />
+                          <PathIcon Data="{StaticResource IconBook}" Width="22" Height="22" Foreground="{DynamicResource AccentTextBrush}"
+                                    IsVisible="{Binding Kind, Converter={x:Static conv:EqualsConverter.Instance}, ConverterParameter=Audiolivro}" />
+                          <Image Source="{Binding Thumbnail}" Stretch="UniformToFill"
+                                 IsVisible="{Binding Thumbnail, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                        </Panel>
+                      </Border>
+
+                      <StackPanel Grid.Column="1" Spacing="6" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                        <!-- bar + subtle sweeping shimmer (only while downloading/converting) -->
+                        <Panel ToolTip.Tip="{Binding StatusText}">
+                          <ProgressBar Value="{Binding Progress}" IsIndeterminate="{Binding IsIndeterminate}" Minimum="0" Maximum="100" Height="8"
+                                       Foreground="{Binding Phase, Converter={x:Static conv:JobStateToFillConverter.Instance}}" />
+                          <Border Height="8" CornerRadius="4" ClipToBounds="True" IsHitTestVisible="False"
+                                  IsVisible="{Binding IsRunning}">
+                            <Border Classes="shimmer" Width="56" HorizontalAlignment="Left" />
+                          </Border>
+                        </Panel>
+                      </StackPanel>
+
+                      <!-- right block: single status label + actions, one consistent vertically-centered group -->
+                      <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="6" Margin="14,0,0,0" MinWidth="112">
+                        <TextBlock Text="{Binding StateText}" Classes="hint" HorizontalAlignment="Right" FontWeight="SemiBold" />
+                        <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Right">
+                          <Button Theme="{StaticResource IconButton}" Padding="7" Command="{Binding OpenOutputCommand}"
+                                  IsVisible="{Binding HasOutput}" ToolTip.Tip="Abrir pasta">
+                            <PathIcon Data="{StaticResource IconFolder}" Width="15" Height="15" />
+                          </Button>
+                          <Button Theme="{StaticResource IconButton}" Padding="7" Command="{Binding CancelCommand}"
+                                  IsVisible="{Binding IsActive}" ToolTip.Tip="Cancelar">
+                            <PathIcon Data="{StaticResource IconClose}" Width="15" Height="15" />
+                          </Button>
+                        </StackPanel>
+                      </StackPanel>
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+
+              <!-- empty state -->
+              <StackPanel IsVisible="{Binding Queue.Jobs.Count, Converter={x:Static conv:EqualsConverter.Instance}, ConverterParameter=0}"
+                          HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8" Margin="10">
+                <Panel Width="68" Height="68" HorizontalAlignment="Center">
+                  <Ellipse Width="68" Height="68" Fill="{DynamicResource DiscFaceBrush}" />
+                  <Ellipse Width="68" Height="68" Stroke="#4028E6FF" StrokeThickness="1" />
+                  <Ellipse Width="46" Height="46" Stroke="#2628E6FF" StrokeThickness="1" />
+                  <Ellipse Width="28" Height="28" Stroke="#1E28E6FF" StrokeThickness="1" />
+                  <Ellipse Width="15" Height="15" Fill="#0A1A26" Stroke="#4028E6FF" StrokeThickness="1" />
+                  <Ellipse Width="5" Height="5" Fill="#58ECFF" />
+                  <Ellipse Width="68" Height="68" Fill="{DynamicResource DiscSheenBrush}" IsHitTestVisible="False" />
+                </Panel>
+                <TextBlock Text="Nenhum job na fila" Classes="sectiontitle" HorizontalAlignment="Center" />
+                <TextBlock Classes="hint" HorizontalAlignment="Center" TextAlignment="Center" MaxWidth="360"
+                           Text="Cole um link na aba Música ou escolha audiolivros para começar — eles aparecem aqui." />
+              </StackPanel>
+            </Panel>
+          </ContentControl>
+
+          <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Classes="accent" Command="{Binding OpenResultFolderCommand}" ToolTip.Tip="Abre a pasta do último item concluído (ou a pasta de saída)">
+              <StackPanel Orientation="Horizontal" Spacing="7">
+                <PathIcon Data="{StaticResource IconFolder}" Width="15" Height="15" Foreground="{DynamicResource BtnAccentTextBrush}" />
+                <TextBlock Text="Abrir pasta" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Content="Cancelar tudo" Command="{Binding CancelAllCommand}" IsEnabled="{Binding Queue.IsBusy}" />
+            <Button Content="Limpar concluídos" Command="{Binding ClearFinishedCommand}" />
+          </StackPanel>
+        </Grid>
+      </ContentControl>
+
+      <!-- ===== Row 5: manual resize handle between the queue and the log (only when the log is open) ===== -->
+      <GridSplitter Grid.Row="5" ResizeBehavior="PreviousAndNext" ResizeDirection="Rows"
+                    IsVisible="{Binding #LogToggle.IsChecked}"
+                    ToolTip.Tip="Arraste para ajustar a altura do log" />
+
+      <!-- ===== Row 6: log (collapsible via the header toggle, resizable via the splitter above) ===== -->
+      <ContentControl Grid.Row="6" Theme="{StaticResource GlassCard}" Padding="10" Margin="0,12,0,0">
+        <DockPanel>
+          <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto">
+            <ToggleButton x:Name="LogToggle" Grid.Column="0" Content="Log" IsChecked="False"
+                          Background="Transparent" BorderThickness="0" Padding="6,2" FontWeight="SemiBold"
+                          Foreground="{DynamicResource TextSoftBrush}" />
+            <Button Grid.Column="2" Content="Limpar log" Command="{Binding ClearLogCommand}"
+                    IsVisible="{Binding #LogToggle.IsChecked}" Padding="10,4" FontSize="11" />
+          </Grid>
+          <TextBox x:Name="LogBox" Text="{Binding LogText}" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+                   IsVisible="{Binding #LogToggle.IsChecked}" VerticalAlignment="Stretch" MinHeight="90" Margin="0,8,0,0"
+                   Background="{DynamicResource LogBackgroundBrush}"
+                   FontFamily="Cascadia Mono,Consolas,Menlo,DejaVu Sans Mono,monospace" FontSize="11"
+                   ScrollViewer.VerticalScrollBarVisibility="Auto" />
+        </DockPanel>
+      </ContentControl>
+    </Grid>
+  </Panel>
+</Window>

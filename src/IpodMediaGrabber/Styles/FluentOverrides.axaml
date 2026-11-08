@@ -1,0 +1,136 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Recolours stock Fluent controls (TextBox, ComboBox, ListBox, CheckBox, Tabs, ScrollBar) to the Aero
+       palette per theme variant. No retemplating, so behaviour is untouched. -->
+
+  <ResourceDictionary.ThemeDictionaries>
+
+    <!-- ======================  DARK  ======================= -->
+    <ResourceDictionary x:Key="Dark">
+      <Color x:Key="SystemAccentColor">#19C6F0</Color>
+      <Color x:Key="SystemAccentColorLight1">#52DCFF</Color>
+      <Color x:Key="SystemAccentColorLight2">#86E9FF</Color>
+      <Color x:Key="SystemAccentColorLight3">#B5F2FF</Color>
+      <Color x:Key="SystemAccentColorDark1">#12A6CE</Color>
+      <Color x:Key="SystemAccentColorDark2">#0C86A8</Color>
+      <Color x:Key="SystemAccentColorDark3">#076884</Color>
+
+      <CornerRadius x:Key="ControlCornerRadius">10</CornerRadius>
+      <CornerRadius x:Key="OverlayCornerRadius">12</CornerRadius>
+
+      <SolidColorBrush x:Key="TextControlBackground" Color="#460B1A26" />
+      <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#5E102436" />
+      <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#6C12283E" />
+      <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="#2A0A1520" />
+      <SolidColorBrush x:Key="TextControlForeground" Color="#E8F3F8" />
+      <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#E8F3F8" />
+      <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#F2FBFF" />
+      <SolidColorBrush x:Key="TextControlBorderBrush" Color="#3E6796AA" />
+      <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#6E2FD6FF" />
+      <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#19C6F0" />
+      <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#7F9AA6" />
+      <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#8FAAB6" />
+      <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#9FBAC6" />
+      <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="#5519C6F0" />
+
+      <SolidColorBrush x:Key="ComboBoxBackground" Color="#460B1A26" />
+      <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#5E102436" />
+      <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="#6C12283E" />
+      <SolidColorBrush x:Key="ComboBoxBackgroundFocused" Color="#6C12283E" />
+      <SolidColorBrush x:Key="ComboBoxForeground" Color="#E8F3F8" />
+      <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#3E6796AA" />
+      <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#6E2FD6FF" />
+      <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#F20E2231" />
+      <SolidColorBrush x:Key="ComboBoxDropDownForeground" Color="#E8F3F8" />
+      <SolidColorBrush x:Key="ComboBoxItemForeground" Color="#E8F3F8" />
+      <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver" Color="#3328DCFF" />
+      <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="#4428DCFF" />
+      <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="#5528DCFF" />
+
+      <SolidColorBrush x:Key="ListBoxItemBackgroundPointerOver" Color="#2428DCFF" />
+      <SolidColorBrush x:Key="ListBoxItemBackgroundSelected" Color="#3A28DCFF" />
+      <SolidColorBrush x:Key="ListBoxItemBackgroundSelectedPointerOver" Color="#4A28DCFF" />
+      <SolidColorBrush x:Key="ListBoxItemForeground" Color="#E8F3F8" />
+      <SolidColorBrush x:Key="ListBoxItemForegroundPointerOver" Color="#F2FBFF" />
+      <SolidColorBrush x:Key="ListBoxItemForegroundSelected" Color="#FFFFFF" />
+
+      <SolidColorBrush x:Key="CheckBoxForegroundUnchecked" Color="#E8F3F8" />
+      <SolidColorBrush x:Key="CheckBoxForegroundChecked" Color="#E8F3F8" />
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#19C6F0" />
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeChecked" Color="#6FF0FF" />
+
+      <SolidColorBrush x:Key="TabItemHeaderForeground" Color="#9FBAC4" />
+      <SolidColorBrush x:Key="TabItemHeaderForegroundSelected" Color="#78E6FF" />
+      <SolidColorBrush x:Key="TabItemHeaderForegroundPointerOver" Color="#E8F3F8" />
+      <SolidColorBrush x:Key="TabItemHeaderBackgroundUnselected" Color="#00FFFFFF" />
+      <SolidColorBrush x:Key="TabItemHeaderBackgroundSelected" Color="#2818384A" />
+      <SolidColorBrush x:Key="TabItemHeaderBackgroundPointerOver" Color="#18FFFFFF" />
+
+      <SolidColorBrush x:Key="ScrollBarThumbFill" Color="#5A9FC6D4" />
+      <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="#8C28DCFF" />
+    </ResourceDictionary>
+
+    <!-- ======================  LIGHT  ====================== -->
+    <ResourceDictionary x:Key="Light">
+      <Color x:Key="SystemAccentColor">#1E8FD8</Color>
+      <Color x:Key="SystemAccentColorLight1">#36A6E6</Color>
+      <Color x:Key="SystemAccentColorLight2">#5FBEEF</Color>
+      <Color x:Key="SystemAccentColorDark1">#0C6FB0</Color>
+      <Color x:Key="SystemAccentColorDark2">#0A5E93</Color>
+
+      <CornerRadius x:Key="ControlCornerRadius">9</CornerRadius>
+      <CornerRadius x:Key="OverlayCornerRadius">10</CornerRadius>
+
+      <SolidColorBrush x:Key="TextControlBackground" Color="#E4FFFFFF" />
+      <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#F2FFFFFF" />
+      <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#FBFFFFFF" />
+      <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="#9ADCEAF2" />
+      <SolidColorBrush x:Key="TextControlForeground" Color="#0E2E3A" />
+      <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#0E2E3A" />
+      <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#0E2E3A" />
+      <SolidColorBrush x:Key="TextControlBorderBrush" Color="#8FB8CC" />
+      <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#4FB4E6" />
+      <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#1E8FD8" />
+      <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#64808E" />
+      <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#64808E" />
+      <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#7A95A0" />
+      <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="#4C1E8FD8" />
+
+      <SolidColorBrush x:Key="ComboBoxBackground" Color="#E4FFFFFF" />
+      <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#F2FFFFFF" />
+      <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="#D6EFFA" />
+      <SolidColorBrush x:Key="ComboBoxBackgroundFocused" Color="#FBFFFFFF" />
+      <SolidColorBrush x:Key="ComboBoxForeground" Color="#0E2E3A" />
+      <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#8FB8CC" />
+      <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#4FB4E6" />
+      <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#F7FDFF" />
+      <SolidColorBrush x:Key="ComboBoxDropDownForeground" Color="#0E2E3A" />
+      <SolidColorBrush x:Key="ComboBoxItemForeground" Color="#0E2E3A" />
+      <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver" Color="#2A1E8FD8" />
+      <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="#3A1E8FD8" />
+      <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="#4C1E8FD8" />
+
+      <SolidColorBrush x:Key="ListBoxItemBackgroundPointerOver" Color="#241E8FD8" />
+      <SolidColorBrush x:Key="ListBoxItemBackgroundSelected" Color="#331E8FD8" />
+      <SolidColorBrush x:Key="ListBoxItemBackgroundSelectedPointerOver" Color="#401E8FD8" />
+      <SolidColorBrush x:Key="ListBoxItemForeground" Color="#0E2E3A" />
+      <SolidColorBrush x:Key="ListBoxItemForegroundPointerOver" Color="#0E2E3A" />
+      <SolidColorBrush x:Key="ListBoxItemForegroundSelected" Color="#0A2733" />
+
+      <SolidColorBrush x:Key="CheckBoxForegroundUnchecked" Color="#0E2E3A" />
+      <SolidColorBrush x:Key="CheckBoxForegroundChecked" Color="#0E2E3A" />
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#1E8FD8" />
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeChecked" Color="#0C6FB0" />
+
+      <SolidColorBrush x:Key="TabItemHeaderForeground" Color="#3B5A66" />
+      <SolidColorBrush x:Key="TabItemHeaderForegroundSelected" Color="#0A5E93" />
+      <SolidColorBrush x:Key="TabItemHeaderForegroundPointerOver" Color="#0E2E3A" />
+      <SolidColorBrush x:Key="TabItemHeaderBackgroundUnselected" Color="#00FFFFFF" />
+      <SolidColorBrush x:Key="TabItemHeaderBackgroundSelected" Color="#D8F4FFFF" />
+      <SolidColorBrush x:Key="TabItemHeaderBackgroundPointerOver" Color="#60FFFFFF" />
+
+      <SolidColorBrush x:Key="ScrollBarThumbFill" Color="#662C6B86" />
+      <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="#8C1E8FD8" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

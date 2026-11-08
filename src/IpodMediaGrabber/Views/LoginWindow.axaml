@@ -1,0 +1,48 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="IpodMediaGrabber.Views.LoginWindow"
+        Title="Entrar na Audible"
+        Icon="/Assets/icon.png"
+        Width="720" SizeToContent="Height" CanResize="False"
+        FontFamily="{StaticResource AeroFontFamily}"
+        Background="{DynamicResource AeroBaseBrush}"
+        WindowStartupLocation="CenterOwner">
+  <Panel>
+    <Panel Opacity="{DynamicResource AeroBackdropIntensity}" IsHitTestVisible="False">
+      <Border Background="{DynamicResource AeroSkyBrush}" />
+      <Border Background="{DynamicResource AeroSunBrush}" />
+      <Ellipse Width="260" Height="260" Fill="{DynamicResource BokehCyanBrush}"
+               HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-60,-60,0,0">
+        <Ellipse.Effect><BlurEffect Radius="50" /></Ellipse.Effect>
+      </Ellipse>
+      <Ellipse Width="200" Height="200" Fill="{DynamicResource BokehLimeBrush}"
+               HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-30,-40">
+        <Ellipse.Effect><BlurEffect Radius="46" /></Ellipse.Effect>
+      </Ellipse>
+    </Panel>
+
+    <ContentControl Theme="{StaticResource GlassCard}" Padding="22" Margin="18">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="h1" Text="Login na Audible / Amazon" />
+
+        <TextBlock Text="1. Clique em &quot;Abrir no navegador&quot;. A página oficial de login da Amazon vai abrir." />
+        <Grid ColumnDefinitions="*,Auto,Auto">
+          <TextBox Grid.Column="0" x:Name="LoginUrlBox" IsReadOnly="True" FontSize="11" TextWrapping="NoWrap" />
+          <Button Grid.Column="1" Content="Copiar" x:Name="CopyButton" Margin="8,0,0,0" />
+          <Button Grid.Column="2" Content="Abrir no navegador" x:Name="OpenButton" Margin="8,0,0,0" Classes="accent" />
+        </Grid>
+
+        <TextBlock Text="2. Entre com seu e-mail e senha. Se a Amazon pedir código de verificação (OTP/2FA, SMS, app autenticador), aprovação por e-mail ou captcha, complete normalmente na própria página." />
+        <TextBlock Text="3. No final o navegador mostra uma página de erro ou &quot;página não encontrada&quot; — isso é esperado. Copie a URL COMPLETA da barra de endereço (começa com https://www.amazon…/ap/maplanding…) e cole abaixo." />
+
+        <TextBox x:Name="ResponseBox" PlaceholderText="Cole aqui a URL final (contém openid.oa2.authorization_code=…)" TextWrapping="Wrap" AcceptsReturn="False" Height="70" />
+        <TextBlock x:Name="ErrorText" Classes="error" IsVisible="False" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+          <Button Content="Cancelar" x:Name="CancelButton" IsCancel="True" />
+          <Button Content="Concluir login" x:Name="OkButton" Classes="accent pill" IsDefault="True" />
+        </StackPanel>
+      </StackPanel>
+    </ContentControl>
+  </Panel>
+</Window>

@@ -1,0 +1,480 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- ============================================================
+       Frutiger Aero theme — Dark (default) + Light variants.
+       Themed brushes live in ThemeDictionaries and are consumed via
+       DynamicResource, so the whole app can switch variants live.
+       Shared tokens (fonts, radii, control templates) sit below.
+       ============================================================ -->
+
+  <ResourceDictionary.ThemeDictionaries>
+
+    <!-- ===================================================== -->
+    <!-- ======================  DARK  ======================= -->
+    <!-- ===================================================== -->
+    <ResourceDictionary x:Key="Dark">
+
+      <!-- text -->
+      <SolidColorBrush x:Key="TextStrongBrush" Color="#E8F3F8" />
+      <SolidColorBrush x:Key="TextSoftBrush" Color="#B4CDD6" />
+      <SolidColorBrush x:Key="TextHintBrush" Color="#8EAAB4" />
+      <SolidColorBrush x:Key="ErrorBrush" Color="#FF7A83" />
+      <SolidColorBrush x:Key="AccentTextBrush" Color="#78E6FF" />
+
+      <!-- window base: near-black top → teal/navy → subtle dark green base -->
+      <LinearGradientBrush x:Key="AeroBaseBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#05090D" />
+        <GradientStop Offset="0.45" Color="#0A2636" />
+        <GradientStop Offset="0.8" Color="#0A2A2E" />
+        <GradientStop Offset="1" Color="#0A2A22" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="AeroSkyBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#04080C" />
+        <GradientStop Offset="0.5" Color="#0A2838" />
+        <GradientStop Offset="1" Color="#0A2A20" />
+      </LinearGradientBrush>
+      <!-- faint cool bloom near the top -->
+      <RadialGradientBrush x:Key="AeroSunBrush" Center="76%,2%" GradientOrigin="76%,2%" RadiusX="62%" RadiusY="60%">
+        <GradientStop Offset="0" Color="#3A2FC6F0" />
+        <GradientStop Offset="0.5" Color="#162FC6F0" />
+        <GradientStop Offset="1" Color="#002FC6F0" />
+      </RadialGradientBrush>
+
+      <!-- dark blurred bokeh -->
+      <RadialGradientBrush x:Key="BokehCyanBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+        <GradientStop Offset="0" Color="#8233E0FF" />
+        <GradientStop Offset="0.55" Color="#3C1EA6E0" />
+        <GradientStop Offset="1" Color="#001EA0D8" />
+      </RadialGradientBrush>
+      <RadialGradientBrush x:Key="BokehLimeBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+        <GradientStop Offset="0" Color="#72C2F24A" />
+        <GradientStop Offset="0.6" Color="#348FCE36" />
+        <GradientStop Offset="1" Color="#007FC22E" />
+      </RadialGradientBrush>
+      <!-- glossy bubble with a bright rim highlight -->
+      <RadialGradientBrush x:Key="BubbleBrush" Center="38%,30%" GradientOrigin="38%,30%" RadiusX="72%" RadiusY="72%">
+        <GradientStop Offset="0" Color="#9CD8FBFF" />
+        <GradientStop Offset="0.22" Color="#2A6FE0FF" />
+        <GradientStop Offset="0.8" Color="#120A1E2A" />
+        <GradientStop Offset="0.95" Color="#A050E6FF" />
+        <GradientStop Offset="1" Color="#0010222E" />
+      </RadialGradientBrush>
+
+      <!-- smoked glass -->
+      <LinearGradientBrush x:Key="GlassFillBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#8C18364A" />
+        <GradientStop Offset="0.5" Color="#A60C1E2A" />
+        <GradientStop Offset="1" Color="#B4091620" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="GlassSolidBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#D21A3444" />
+        <GradientStop Offset="1" Color="#E00B1822" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="GlassStrokeBrush" Color="#59CFEFFF" />
+      <SolidColorBrush x:Key="GlassInnerStrokeBrush" Color="#4D000000" />
+      <LinearGradientBrush x:Key="GlassTopGlowBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#4AEAFBFF" />
+        <GradientStop Offset="0.35" Color="#0EEAFBFF" />
+        <GradientStop Offset="1" Color="#00EAFBFF" />
+      </LinearGradientBrush>
+      <!-- sharp specular line across the top edge -->
+      <LinearGradientBrush x:Key="GlassSpecularBrush" StartPoint="0%,0%" EndPoint="100%,0%">
+        <GradientStop Offset="0" Color="#00FFFFFF" />
+        <GradientStop Offset="0.5" Color="#D2EAFCFF" />
+        <GradientStop Offset="1" Color="#00FFFFFF" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="LogBackgroundBrush" Color="#B3061018" />
+      <SolidColorBrush x:Key="ToolTipBackgroundBrush" Color="#F20E2231" />
+
+      <!-- acrylic (dark frost) -->
+      <Color x:Key="GlassAcrylicTint">#0C2130</Color>
+      <x:Double x:Key="GlassAcrylicTintOpacity">0.60</x:Double>
+      <x:Double x:Key="GlassAcrylicMaterialOpacity">0.40</x:Double>
+
+      <!-- buttons -->
+      <LinearGradientBrush x:Key="BtnBaseBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#2C4150" />
+        <GradientStop Offset="0.5" Color="#1C2E3A" />
+        <GradientStop Offset="0.5" Color="#132330" />
+        <GradientStop Offset="1" Color="#182A38" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="BtnStrokeBrush" Color="#4F6E7E" />
+      <SolidColorBrush x:Key="BtnTextBrush" Color="#E8F3F8" />
+      <LinearGradientBrush x:Key="BtnAccentBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#7DF4FF" />
+        <GradientStop Offset="0.5" Color="#21CAF0" />
+        <GradientStop Offset="0.5" Color="#0CA2D8" />
+        <GradientStop Offset="1" Color="#1CB6E6" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="BtnAccentStrokeBrush" Color="#6FF6FF" />
+      <SolidColorBrush x:Key="BtnAccentTextBrush" Color="#042230" />
+      <LinearGradientBrush x:Key="BtnGlossBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#9CFFFFFF" />
+        <GradientStop Offset="0.46" Color="#24FFFFFF" />
+        <GradientStop Offset="0.5" Color="#00FFFFFF" />
+        <GradientStop Offset="1" Color="#00FFFFFF" />
+      </LinearGradientBrush>
+
+      <!-- progress tube -->
+      <LinearGradientBrush x:Key="TubeBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#66030A10" />
+        <GradientStop Offset="0.5" Color="#4A061420" />
+        <GradientStop Offset="1" Color="#2818323E" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="TubeStrokeBrush" Color="#5A8FD8F0" />
+      <LinearGradientBrush x:Key="AquaFillBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#9DF6FF" />
+        <GradientStop Offset="0.5" Color="#24D6F2" />
+        <GradientStop Offset="1" Color="#0FA6DC" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="AquaGlossBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#C8FFFFFF" />
+        <GradientStop Offset="0.45" Color="#24FFFFFF" />
+        <GradientStop Offset="1" Color="#00FFFFFF" />
+      </LinearGradientBrush>
+    </ResourceDictionary>
+
+    <!-- ===================================================== -->
+    <!-- ======================  LIGHT  ====================== -->
+    <!-- ===================================================== -->
+    <ResourceDictionary x:Key="Light">
+
+      <SolidColorBrush x:Key="TextStrongBrush" Color="#0E2E3A" />
+      <SolidColorBrush x:Key="TextSoftBrush" Color="#395A66" />
+      <SolidColorBrush x:Key="TextHintBrush" Color="#42616C" />
+      <SolidColorBrush x:Key="ErrorBrush" Color="#BE1F2D" />
+      <SolidColorBrush x:Key="AccentTextBrush" Color="#0A5E93" />
+
+      <LinearGradientBrush x:Key="AeroBaseBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#BBE2F3" />
+        <GradientStop Offset="0.45" Color="#DCF0F8" />
+        <GradientStop Offset="1" Color="#EAF6E9" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="AeroSkyBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#A6DCF2" />
+        <GradientStop Offset="0.5" Color="#D4EEF8" />
+        <GradientStop Offset="1" Color="#E9F6E6" />
+      </LinearGradientBrush>
+      <RadialGradientBrush x:Key="AeroSunBrush" Center="78%,6%" GradientOrigin="78%,6%" RadiusX="60%" RadiusY="55%">
+        <GradientStop Offset="0" Color="#C8FFFFFF" />
+        <GradientStop Offset="0.5" Color="#45FFFFFF" />
+        <GradientStop Offset="1" Color="#00FFFFFF" />
+      </RadialGradientBrush>
+
+      <RadialGradientBrush x:Key="BokehCyanBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+        <GradientStop Offset="0" Color="#AEFFFFFF" />
+        <GradientStop Offset="0.55" Color="#6E86D8FF" />
+        <GradientStop Offset="1" Color="#0086D8FF" />
+      </RadialGradientBrush>
+      <RadialGradientBrush x:Key="BokehLimeBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+        <GradientStop Offset="0" Color="#8CF0FFBE" />
+        <GradientStop Offset="0.6" Color="#5AA6DC4E" />
+        <GradientStop Offset="1" Color="#00A6DC4E" />
+      </RadialGradientBrush>
+      <RadialGradientBrush x:Key="BubbleBrush" Center="38%,32%" GradientOrigin="38%,32%" RadiusX="70%" RadiusY="70%">
+        <GradientStop Offset="0" Color="#C6FFFFFF" />
+        <GradientStop Offset="0.25" Color="#40FFFFFF" />
+        <GradientStop Offset="0.82" Color="#15FFFFFF" />
+        <GradientStop Offset="0.96" Color="#89FFFFFF" />
+        <GradientStop Offset="1" Color="#10FFFFFF" />
+      </RadialGradientBrush>
+
+      <LinearGradientBrush x:Key="GlassFillBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#C2FFFFFF" />
+        <GradientStop Offset="0.5" Color="#9EEAF6FE" />
+        <GradientStop Offset="1" Color="#8CD6EEFA" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="GlassSolidBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#F2FFFFFF" />
+        <GradientStop Offset="1" Color="#E6EEF8FD" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="GlassStrokeBrush" Color="#E8FFFFFF" />
+      <SolidColorBrush x:Key="GlassInnerStrokeBrush" Color="#3A2C6B86" />
+      <LinearGradientBrush x:Key="GlassTopGlowBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#9EFFFFFF" />
+        <GradientStop Offset="0.4" Color="#18FFFFFF" />
+        <GradientStop Offset="1" Color="#00FFFFFF" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="GlassSpecularBrush" StartPoint="0%,0%" EndPoint="100%,0%">
+        <GradientStop Offset="0" Color="#00FFFFFF" />
+        <GradientStop Offset="0.5" Color="#C8FFFFFF" />
+        <GradientStop Offset="1" Color="#00FFFFFF" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="LogBackgroundBrush" Color="#CCFFFFFF" />
+      <SolidColorBrush x:Key="ToolTipBackgroundBrush" Color="#F4FFFFFF" />
+
+      <Color x:Key="GlassAcrylicTint">#EAF6FF</Color>
+      <x:Double x:Key="GlassAcrylicTintOpacity">0.50</x:Double>
+      <x:Double x:Key="GlassAcrylicMaterialOpacity">0.50</x:Double>
+
+      <LinearGradientBrush x:Key="BtnBaseBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#FFFFFF" />
+        <GradientStop Offset="0.5" Color="#F0F7FB" />
+        <GradientStop Offset="0.5" Color="#DCEAF2" />
+        <GradientStop Offset="1" Color="#E9F3F8" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="BtnStrokeBrush" Color="#9FBED0" />
+      <SolidColorBrush x:Key="BtnTextBrush" Color="#0E2E3A" />
+      <LinearGradientBrush x:Key="BtnAccentBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#6FDAF6" />
+        <GradientStop Offset="0.5" Color="#24ADE2" />
+        <GradientStop Offset="0.5" Color="#0E8ECB" />
+        <GradientStop Offset="1" Color="#1AA4DC" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="BtnAccentStrokeBrush" Color="#0A6FA8" />
+      <SolidColorBrush x:Key="BtnAccentTextBrush" Color="#FFFFFF" />
+      <LinearGradientBrush x:Key="BtnGlossBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#B8FFFFFF" />
+        <GradientStop Offset="0.48" Color="#30FFFFFF" />
+        <GradientStop Offset="0.5" Color="#00FFFFFF" />
+        <GradientStop Offset="1" Color="#00FFFFFF" />
+      </LinearGradientBrush>
+
+      <LinearGradientBrush x:Key="TubeBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#33184A5E" />
+        <GradientStop Offset="0.5" Color="#1F2C6B86" />
+        <GradientStop Offset="1" Color="#2EFFFFFF" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="TubeStrokeBrush" Color="#88FFFFFF" />
+      <LinearGradientBrush x:Key="AquaFillBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#7FE6FB" />
+        <GradientStop Offset="0.5" Color="#22B6EC" />
+        <GradientStop Offset="1" Color="#0E8FD0" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="AquaGlossBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#C0FFFFFF" />
+        <GradientStop Offset="0.45" Color="#20FFFFFF" />
+        <GradientStop Offset="1" Color="#00FFFFFF" />
+      </LinearGradientBrush>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+
+  <!-- ===================== SHARED TOKENS ===================== -->
+  <!-- one knob for the decorative backdrop: 0 = flat base, 1 = full bokeh -->
+  <x:Double x:Key="AeroBackdropIntensity">0.95</x:Double>
+  <FontFamily x:Key="AeroFontFamily">Segoe UI, Inter</FontFamily>
+  <CornerRadius x:Key="CardRadius">16</CornerRadius>
+  <CornerRadius x:Key="ControlRadius">10</CornerRadius>
+  <CornerRadius x:Key="PillRadius">24</CornerRadius>
+
+  <!-- ===================== CONTROL THEME: GlassCard ===================== -->
+  <ControlTheme x:Key="GlassCard" TargetType="ContentControl">
+    <Setter Property="Padding" Value="14" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Border CornerRadius="{StaticResource CardRadius}" ClipToBounds="True">
+            <ExperimentalAcrylicBorder IsHitTestVisible="False" CornerRadius="{StaticResource CardRadius}">
+              <ExperimentalAcrylicBorder.Material>
+                <ExperimentalAcrylicMaterial BackgroundSource="Digger"
+                                             TintColor="{DynamicResource GlassAcrylicTint}"
+                                             TintOpacity="{DynamicResource GlassAcrylicTintOpacity}"
+                                             MaterialOpacity="{DynamicResource GlassAcrylicMaterialOpacity}"
+                                             FallbackColor="{DynamicResource GlassAcrylicTint}" />
+              </ExperimentalAcrylicBorder.Material>
+            </ExperimentalAcrylicBorder>
+          </Border>
+          <Border CornerRadius="{StaticResource CardRadius}"
+                  Background="{DynamicResource GlassFillBrush}"
+                  BorderBrush="{DynamicResource GlassInnerStrokeBrush}" BorderThickness="1"
+                  BoxShadow="0 12 34 -12 #70000000" />
+          <Border CornerRadius="{StaticResource CardRadius}" Background="{DynamicResource GlassTopGlowBrush}"
+                  IsHitTestVisible="False" Margin="1,1,1,0" />
+          <!-- diagonal depth sheen so the fill is never flat -->
+          <Border CornerRadius="{StaticResource CardRadius}" Background="{DynamicResource GlassDepthBrush}"
+                  IsHitTestVisible="False" />
+          <Border CornerRadius="{StaticResource CardRadius}" BorderBrush="{DynamicResource GlassStrokeBrush}"
+                  BorderThickness="1" IsHitTestVisible="False" />
+          <!-- sharp specular highlight on the top edge -->
+          <Border Height="2" VerticalAlignment="Top" Margin="14,0" CornerRadius="2"
+                  Background="{DynamicResource GlassSpecularBrush}" IsHitTestVisible="False" />
+          <ContentPresenter Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="GlassWell" TargetType="ContentControl">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Border CornerRadius="{StaticResource ControlRadius}"
+                  Background="{DynamicResource GlassSolidBrush}"
+                  BorderBrush="{DynamicResource GlassInnerStrokeBrush}" BorderThickness="1" />
+          <Border CornerRadius="{StaticResource ControlRadius}" BorderBrush="{DynamicResource GlassStrokeBrush}"
+                  BorderThickness="1" IsHitTestVisible="False" />
+          <ContentPresenter Content="{TemplateBinding Content}" Padding="{TemplateBinding Padding}" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <!-- ===================== CONTROL THEME: Button (gel) ===================== -->
+  <ControlTheme x:Key="{x:Type Button}" TargetType="Button">
+    <Setter Property="Foreground" Value="{DynamicResource BtnTextBrush}" />
+    <Setter Property="FontFamily" Value="{StaticResource AeroFontFamily}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Padding" Value="15,8" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Border x:Name="Base" CornerRadius="{StaticResource ControlRadius}"
+                  Background="{DynamicResource BtnBaseBrush}"
+                  BorderBrush="{DynamicResource BtnStrokeBrush}" BorderThickness="1"
+                  BoxShadow="0 2 5 -1 #55000000">
+            <Border.Transitions>
+              <Transitions>
+                <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.18" />
+              </Transitions>
+            </Border.Transitions>
+          </Border>
+          <Border x:Name="Gloss" CornerRadius="{StaticResource ControlRadius}"
+                  Background="{DynamicResource BtnGlossBrush}" IsHitTestVisible="False" Margin="1,1,1,0" />
+          <Border CornerRadius="{StaticResource ControlRadius}" BorderBrush="#50FFFFFF"
+                  BorderThickness="1" IsHitTestVisible="False" />
+          <ContentPresenter x:Name="PART_ContentPresenter"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover /template/ Border#Base">
+      <Setter Property="BoxShadow" Value="0 0 18 0 #7028DCFF" />
+    </Style>
+    <Style Selector="^:pressed /template/ Border#Base">
+      <Setter Property="BoxShadow" Value="inset 0 2 6 0 #66000000" />
+    </Style>
+    <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="RenderTransform" Value="translateY(1px)" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.42" />
+    </Style>
+
+    <!-- accent (electric cyan gel) -->
+    <Style Selector="^.accent /template/ Border#Base">
+      <Setter Property="Background" Value="{DynamicResource BtnAccentBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource BtnAccentStrokeBrush}" />
+      <Setter Property="BoxShadow" Value="0 0 16 -2 #6018E0FF" />
+    </Style>
+    <Style Selector="^.accent">
+      <Setter Property="Foreground" Value="{DynamicResource BtnAccentTextBrush}" />
+    </Style>
+    <Style Selector="^.accent:pointerover /template/ Border#Base">
+      <Setter Property="BoxShadow" Value="0 0 26 0 #9032ECFF" />
+    </Style>
+
+    <!-- pill (highlighted) -->
+    <Style Selector="^.pill /template/ Border#Base">
+      <Setter Property="CornerRadius" Value="{StaticResource PillRadius}" />
+    </Style>
+    <Style Selector="^.pill /template/ Border#Gloss">
+      <Setter Property="CornerRadius" Value="{StaticResource PillRadius}" />
+    </Style>
+    <Style Selector="^.pill">
+      <Setter Property="Padding" Value="22,11" />
+      <Setter Property="FontSize" Value="15" />
+    </Style>
+  </ControlTheme>
+
+  <!-- ===================== CONTROL THEME: ProgressBar (glass tube) ===================== -->
+  <ControlTheme x:Key="{x:Type ProgressBar}" TargetType="ProgressBar">
+    <Setter Property="Foreground" Value="{DynamicResource AquaFillBrush}" />
+    <Setter Property="MinHeight" Value="8" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border x:Name="Tube" CornerRadius="999" ClipToBounds="True"
+                Background="{DynamicResource TubeBrush}"
+                BorderBrush="{DynamicResource TubeStrokeBrush}" BorderThickness="1">
+          <Panel>
+            <Panel x:Name="DeterminateRoot">
+              <Border x:Name="PART_Indicator" HorizontalAlignment="Left" CornerRadius="999"
+                      Background="{TemplateBinding Foreground}"
+                      BoxShadow="0 0 10 0 #7028E6FF">
+                <Panel>
+                  <Border CornerRadius="999" Background="{DynamicResource AquaGlossBrush}" />
+                  <Border x:Name="Sheen" CornerRadius="999" Background="#33FFFFFF" Opacity="0.25">
+                    <Border.Transitions>
+                      <Transitions>
+                        <DoubleTransition Property="Opacity" Duration="0:0:0.2" />
+                      </Transitions>
+                    </Border.Transitions>
+                  </Border>
+                </Panel>
+              </Border>
+            </Panel>
+            <Panel x:Name="IndeterminateRoot" Opacity="0">
+              <Border x:Name="IndeterminateProgressBarIndicator" HorizontalAlignment="Left" CornerRadius="999"
+                      Background="{TemplateBinding Foreground}" BoxShadow="0 0 10 0 #7028E6FF"
+                      Width="{Binding $parent[ProgressBar].TemplateSettings.ContainerWidth}" />
+              <Border x:Name="IndeterminateProgressBarIndicator2" HorizontalAlignment="Left" CornerRadius="999"
+                      Background="{TemplateBinding Foreground}" BoxShadow="0 0 10 0 #7028E6FF"
+                      Width="{Binding $parent[ProgressBar].TemplateSettings.Container2Width}" />
+            </Panel>
+          </Panel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^ /template/ Border#PART_Indicator">
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="^ /template/ Border#Sheen">
+      <Style.Animations>
+        <Animation IterationCount="Infinite" Duration="0:0:2.6" Easing="SineEaseInOut">
+          <KeyFrame Cue="0%"><Setter Property="Opacity" Value="0.14" /></KeyFrame>
+          <KeyFrame Cue="50%"><Setter Property="Opacity" Value="0.55" /></KeyFrame>
+          <KeyFrame Cue="100%"><Setter Property="Opacity" Value="0.14" /></KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+    <Style Selector="^:indeterminate /template/ Panel#DeterminateRoot">
+      <Setter Property="Opacity" Value="0" />
+    </Style>
+    <Style Selector="^:indeterminate /template/ Panel#IndeterminateRoot">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="^:indeterminate /template/ Border#IndeterminateProgressBarIndicator">
+      <Style.Animations>
+        <Animation IterationCount="Infinite" Duration="0:0:2">
+          <KeyFrame Cue="0%" KeySpline="0.4,0,0.6,1">
+            <Setter Property="TranslateTransform.X" Value="{Binding $parent[ProgressBar].TemplateSettings.ContainerAnimationStartPosition}" />
+          </KeyFrame>
+          <KeyFrame Cue="75%" KeySpline="0.4,0,0.6,1">
+            <Setter Property="TranslateTransform.X" Value="{Binding $parent[ProgressBar].TemplateSettings.ContainerAnimationEndPosition}" />
+          </KeyFrame>
+          <KeyFrame Cue="100%">
+            <Setter Property="TranslateTransform.X" Value="{Binding $parent[ProgressBar].TemplateSettings.ContainerAnimationEndPosition}" />
+          </KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+    <Style Selector="^:indeterminate /template/ Border#IndeterminateProgressBarIndicator2">
+      <Style.Animations>
+        <Animation IterationCount="Infinite" Duration="0:0:2">
+          <KeyFrame Cue="0%" KeySpline="0.4,0,0.6,1">
+            <Setter Property="TranslateTransform.X" Value="{Binding $parent[ProgressBar].TemplateSettings.Container2AnimationStartPosition}" />
+          </KeyFrame>
+          <KeyFrame Cue="100%" KeySpline="0.4,0,0.6,1">
+            <Setter Property="TranslateTransform.X" Value="{Binding $parent[ProgressBar].TemplateSettings.Container2AnimationEndPosition}" />
+          </KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>
