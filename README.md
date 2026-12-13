@@ -13,6 +13,7 @@
 [![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon%20%7C%20Intel-7fd3ff?style=for-the-badge&logo=apple&logoColor=white)](#-get-it)
 [![Linux](https://img.shields.io/badge/Linux-x64%20%7C%20ARM64-3ad0c9?style=for-the-badge&logo=linux&logoColor=white)](#-get-it)
 <br/>
+[![CI](https://github.com/ithalosena/ipod-media-grabber/actions/workflows/ci.yml/badge.svg)](https://github.com/ithalosena/ipod-media-grabber/actions/workflows/ci.yml)
 [![.NET 10](https://img.shields.io/badge/.NET-10-512bd4?style=flat-square&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![Avalonia 12](https://img.shields.io/badge/Avalonia-12-8b44ac?style=flat-square)](https://avaloniaui.net/)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-9be15d?style=flat-square)](LICENSE)

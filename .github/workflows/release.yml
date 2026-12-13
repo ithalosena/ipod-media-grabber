@@ -1,0 +1,86 @@
+# Push a tag like v1.2.0 → tests, builds for Windows/macOS/Linux, and a DRAFT release with every file attached.
+# Then open Releases on GitHub, write "what's new" in the draft and click Publish.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test --configuration Release
+
+  build-windows-linux:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Publish
+        run: VERSION="${GITHUB_REF_NAME#v}" bash build/publish.sh win-x64 win-arm64 linux-x64 linux-arm64
+      - name: Package
+        run: |
+          mkdir -p out stage
+          for rid in win-x64 win-arm64; do
+            (cd "dist/$rid" && zip -qr9 "$GITHUB_WORKSPACE/out/ipod-media-grabber-$rid.zip" .)
+          done
+          for rid in linux-x64 linux-arm64; do
+            cp -r "dist/$rid" "stage/ipod-media-grabber-$rid"
+            tar -C stage -czf "out/ipod-media-grabber-$rid.tar.gz" --owner=0 --group=0 "ipod-media-grabber-$rid"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-linux
+          path: out/*
+
+  build-macos:
+    needs: test
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Publish (ad-hoc signed .app)
+        run: VERSION="${GITHUB_REF_NAME#v}" bash build/publish.sh osx-arm64 osx-x64
+      - name: Package
+        run: |
+          mkdir -p out
+          for rid in osx-arm64 osx-x64; do
+            ditto -c -k --sequesterRsrc --keepParent "dist/$rid/iPod Media Grabber.app" "out/ipod-media-grabber-$rid.zip"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: out/*
+
+  release:
+    needs: [build-windows-linux, build-macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Checksums
+        run: cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sed "s/{{VERSION}}/${GITHUB_REF_NAME#v}/g" build/release-notes.md > notes.md
+          gh release create "$GITHUB_REF_NAME" out/* --draft --title "$GITHUB_REF_NAME" --notes-file notes.md
