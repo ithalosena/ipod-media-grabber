@@ -13,7 +13,7 @@
     <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Product>iPod Media Grabber</Product>
     <Copyright>GPL-3.0-or-later</Copyright>
     <!-- CommunityToolkit field-based [ObservableProperty]: fine without WinRT/AOT -->
@@ -52,4 +52,7 @@
     <PackageReference Include="Dinah.Core" Version="11.0.1.1" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="IpodMediaGrabber.Tests" />
+  </ItemGroup>
 </Project>

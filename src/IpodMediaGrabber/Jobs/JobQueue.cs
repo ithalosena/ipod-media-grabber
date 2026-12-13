@@ -69,7 +69,12 @@ public sealed partial class JobQueue : ObservableObject
             try
             {
                 final = await job.RunAsync(ctx, job.Cts.Token).ConfigureAwait(false);
-                status = final == JobState.DoneWithWarnings ? "Concluído com avisos (veja o log)" : "Concluído";
+                status = final switch
+                {
+                    JobState.DoneWithWarnings => "Concluído com avisos (veja o log)",
+                    JobState.Canceled => "Cancelado",
+                    _ => "Concluído",
+                };
                 ctx.Log($"{status}: {job.Title}");
             }
             catch (OperationCanceledException) when (job.Cts.IsCancellationRequested)

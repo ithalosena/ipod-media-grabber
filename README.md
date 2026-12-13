@@ -1,123 +1,174 @@
-# iPod Media Grabber
+<div align="center">
 
-App desktop multiplataforma (Windows, macOS, Linux) em C# / Avalonia UI que prepara áudio para iPod/iTunes:
+<img src="src/IpodMediaGrabber/Assets/icon.png" width="128" alt="iPod Media Grabber icon" />
 
-- **Música** — link do YouTube / YouTube Music (música, vídeo **ou** playlist, detectado sozinho) → **MP3 320 kbps, ID3v2.3**, com capa quadrada, título, artista, álbum, nº da faixa (em playlist) e ano.
-- **Audiolivro** — login na sua conta **Audible**, lista a biblioteca, você escolhe os livros e o app baixa e **remove o DRM dentro do próprio programa** → **M4B** com capítulos, capa, autor, série, gênero *Audiobook* e marcado como audiolivro (o iTunes/Música e o iPod o colocam em *Audiolivros*).
+# ✦ iPod Media Grabber ✦
 
-Tudo passa por uma única **fila de jobs** (fora da UI thread) com log, barra de progresso, cancelamento e botão **Abrir pasta**.
+**Paste a link and get a clean, fully tagged MP3. Log in to your audiobook library and get a DRM-free M4B.**<br/>
+*For your phone, car stereo, USB stick, MP3 player… or that iPod Classic you never stopped loving.*
 
-> Use apenas com conteúdo que você tem direito de baixar (seus próprios audiolivros comprados; vídeos cujo download é permitido). A remoção de DRM é para cópia de uso pessoal; verifique a legislação do seu país.
+<sub>✧･ﾟ: *✧･ﾟ:* &nbsp; glossy buttons · glass panels · aqua blue · 320 kbps &nbsp; *:･ﾟ✧*:･ﾟ✧</sub>
+
+[![Windows](https://img.shields.io/badge/Windows-x64%20%7C%20ARM64-00b4ff?style=for-the-badge&logo=windows&logoColor=white)](#-get-it)
+[![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon%20%7C%20Intel-7fd3ff?style=for-the-badge&logo=apple&logoColor=white)](#-get-it)
+[![Linux](https://img.shields.io/badge/Linux-x64%20%7C%20ARM64-3ad0c9?style=for-the-badge&logo=linux&logoColor=white)](#-get-it)
+<br/>
+[![.NET 10](https://img.shields.io/badge/.NET-10-512bd4?style=flat-square&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![Avalonia 12](https://img.shields.io/badge/Avalonia-12-8b44ac?style=flat-square)](https://avaloniaui.net/)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-9be15d?style=flat-square)](LICENSE)
+![MP3 320k](https://img.shields.io/badge/MP3-320%20kbps-00c3ff?style=flat-square)
+![Best viewed](https://img.shields.io/badge/best%20viewed%20at-1024×768-c0c0c0?style=flat-square)
+
+**English** · [Português (Brasil)](README.pt-BR.md)
+
+<br/>
+
+<img src="docs/screenshot-dark.png" width="760" alt="iPod Media Grabber, dark theme" />
+
+</div>
 
 ---
 
-## Sumário
+## ✦ What it does
 
-- [Recursos](#recursos)
-- [Baixar e executar](#baixar-e-executar) — [Windows](#windows) · [macOS](#macos) · [Linux](#linux)
-- [Compilar a partir do código](#compilar-a-partir-do-código)
-- [Como usar](#como-usar)
-- [Onde ficam os dados](#onde-ficam-os-dados)
-- [Binários externos (yt-dlp, ffmpeg, deno)](#binários-externos-yt-dlp-ffmpeg-deno)
-- [Solução de problemas](#solução-de-problemas)
-- [Notas técnicas](#notas-técnicas)
-- [Licença e créditos](#licença-e-créditos)
+Two tabs, one queue:
 
----
-
-## Recursos
-
-### Música (YouTube / YouTube Music)
-
-| Item | Comportamento |
+| | |
 |---|---|
-| Entrada | Um campo de URL; aceita vários links separados por espaço/linha. Música/vídeo ou playlist, detectado automaticamente (o app consulta o yt-dlp antes de baixar). |
-| Saída | MP3 CBR 320 kbps, tags ID3v2.3 |
-| Capa | Thumbnail do vídeo recortada no centro em formato **quadrado** e embutida |
-| Tags | título, artista (canais “Artista - Topic” viram “Artista”), álbum (álbum do YouTube Music ou nome da playlist), nº da faixa (posição na playlist), ano |
-| Pastas | Playlist → `<saída>/<nome da playlist>/<nº> - <título>.mp3` · Item único → `<saída>/<título>.mp3` |
-| Cookies | Checkbox + navegador (chrome / firefox / edge) → `--cookies-from-browser`, para conteúdo que exige login / YouTube Music Premium. Desligado por padrão. |
-| Link de música aberto dentro de uma playlist (`watch?v=…&list=…`) | baixa só aquela música. Para a playlist inteira use o link `…/playlist?list=…`. |
+| 🎵 **Music** | Paste a **YouTube / YouTube Music** link (a song, an album, a playlist or a whole **artist page**) and get **MP3 320 kbps** with proper tags: title, artist, album, album artist, track number, year and a **square cover**. Works in any player: phones, cars, Winamp, foobar2000, VLC, MusicBee, Plex, iTunes/Apple Music, iPods, cheap USB-stick MP3 players… |
+| 📚 **Audiobook** | Log in to **your own Audible account**, pick books from your library and the app downloads them and **removes the DRM inside the app** → **M4B** with chapters, cover, author, narrator, series and the *audiobook* flag. |
 
-Base da chamada ao yt-dlp (o app adiciona `--ffmpeg-location`, `--js-runtimes`, cookies e o modelo de saída):
+Everything runs through a single **job queue**: per-phase colored progress bars, real cover thumbnails, cancel anytime, **Open folder** when it's done, plus a collapsible log at the bottom.
+
+> 🌐 The interface is currently in **Portuguese (pt-BR)**. It's simple enough to use without knowing the language, and this README explains every button.
+
+> ⚖️ Only use it with content you have the right to download: audiobooks you bought, and videos whose download is allowed. DRM removal is for personal backup copies, so check the law in your country.
+
+---
+
+## ✦ Contents
+
+[What it does](#-what-it-does) · [Features](#-features) · [Get it](#-get-it) · [Build from source](#-build-from-source) · [How to use](#-how-to-use) · [App data](#-where-your-data-lives) · [External tools](#-external-tools-yt-dlp-ffmpeg-deno) · [Troubleshooting](#-troubleshooting) · [Security](#-security) · [Under the hood](#-under-the-hood) · [License & credits](#-license--credits)
+
+---
+
+## ✦ Features
+
+### 🎵 Music: YouTube / YouTube Music → MP3
+
+| | |
+|---|---|
+| **Input** | One URL box; paste several links separated by spaces or new lines. Song, video, album, playlist or artist: the app **detects which one** before downloading. |
+| **Output** | MP3 CBR **320 kbps**, ID3v2.3 tags (the version every player and car stereo can read). |
+| **Clean titles** | `(Official Video)`, `(Lyric Video)`, `"quotes"` and `Label presents:` prefixes are stripped. `Artist - Topic` channels become `Artist`. |
+| **One album = one album** | Every track gets the same **album artist**, so features like `Artist, Guest` don't split an album into ten in your library. Mixed-artist playlists become a compilation (`Various Artists` + compilation flag). |
+| **Covers** | Albums get the **official album art** on every track. Single videos get their thumbnail **cropped to a square** (no more letterboxed 16:9 art). |
+| **Playlists** | A playlist link also creates an `.m3u8` file in playlist order, which you can open in VLC, foobar2000, Winamp, MusicBee or iTunes (*File → Library → Import Playlist…*). |
+| **Discography** | Paste an **artist page** (`youtube.com/@artist`, `music.youtube.com/channel/UC…`) and a picker opens with every release (cover, Album / EP / Single, track count). Tick what you want. Singles already included in an album start unticked. Files go to `<output>/<Artist>/<Album>/…`. |
+| **Resilient** | 2 downloads in parallel while the previous one converts; flaky tracks are retried automatically; one failed track doesn't kill the whole album. |
+| **Cookies** (optional) | Use your browser's login (Firefox / Chrome / Edge) for age-gated, private or Premium-only content. Off by default. |
+
+<details>
+<summary>Folder layout</summary>
 
 ```
-yt-dlp -x --audio-format mp3 --audio-quality 320K --embed-thumbnail --embed-metadata \
-       --convert-thumbnails jpg --ppa "ThumbnailsConvertor+ffmpeg_o:… crop quadrado …" \
-       --ppa "Metadata+ffmpeg_o:-id3v2_version 3" … \
-       -o "<pasta>/%(playlist_title)s/%(playlist_index)s - %(title)s.%(ext)s"
+<output>/<Song title>.mp3                                 single song
+<output>/<Playlist>/<nn> - <title>.mp3  + <Playlist>.m3u8 playlist
+<output>/<Album>/<nn> - <title>.mp3                       album
+<output>/<Artist>/<Album>/<nn> - <title>.mp3              discography
+<output>/Audiolivros/<Author>/<Title>.m4b                 audiobook
 ```
 
-### Audiolivro (Audible)
+A link to a song opened *inside* a playlist (`watch?v=…&list=…`) downloads just that song. Use the `…/playlist?list=…` link to get the whole playlist.
+</details>
 
-| Etapa | Como |
+### 📚 Audiobook: Audible → M4B
+
+| Step | How |
 |---|---|
-| Login | Página oficial de login da Amazon no **seu navegador** — senha, código de verificação (OTP/2FA), aprovação por e-mail e captcha são feitos lá. Você cola de volta a URL final e o app registra um “dispositivo” na sua conta (como o Libation faz). |
-| Biblioteca | Lista todos os títulos, com filtro por título/autor/narrador/série e seleção múltipla. |
-| Download | Pede a licença do título à Audible (AudibleApi), baixa o arquivo AAXC/AAX. |
-| DRM | Remove o DRM **no próprio processo** com AAXClean usando a chave/IV da licença — nada de chamar o Libation por fora. |
-| Saída | `<saída>/Audiolivros/<Autor>/<Título>.m4b` — AAC original sem recompressão, capítulos preservados (capítulos aninhados são achatados como no Libation), capa em alta resolução, título, autor (artista e artista do álbum), narrador, série (Agrupamento + tags `SERIES`/`PART`), ano, editora, descrição, gênero `Audiobook` e **`stik = 2` (Audiobook)**, índice MP4 movido para o início. |
+| **Login** | The official Amazon login page opens in **your browser**, so password, 2FA/OTP, email approval and captcha all happen there. You paste the final URL back and the app registers a "device" on your account (the same way Libation does). Your password is never seen or stored. |
+| **Library** | Your whole library with search by title / author / narrator / series and multi-select. |
+| **Download** | Requests the license from Audible and downloads the AAXC/AAX file. |
+| **DRM** | Removed **in memory, inside the app** with AAXClean using the license key/IV. No external tools. |
+| **Output** | Lossless **M4B**: the original AAC with no re-encoding, chapters kept, high-res cover, author, narrator, series, year, publisher, description, genre `Audiobook` and `stik = 2`, so players file it under *Audiobooks*. Fast-start index. |
+
+<div align="center">
+<img src="docs/screenshot-light.png" width="620" alt="iPod Media Grabber, light theme" /><br/>
+<sub>☀️ Light theme too, a bit like a 2007 desktop.</sub>
+</div>
 
 ---
 
-## Baixar e executar
+## ✦ Get it
 
-O resultado do `dotnet publish` é **autocontido** (não precisa instalar .NET) e em **arquivo único**. yt-dlp, ffmpeg e deno são baixados sozinhos no primeiro uso da aba Música.
+Builds are **self-contained single files**, so you don't need to install .NET. yt-dlp, ffmpeg and deno are downloaded automatically the first time you use the Music tab.
 
-### Windows
+👉 Grab the build for your system on the **[Releases](../../releases/latest)** page, or [build it yourself](#-build-from-source).
 
-1. Use a pasta `dist/win-x64` (PCs comuns) ou `dist/win-arm64` (Snapdragon/ARM).
-2. Execute `ipod-media-grabber.exe`.
-3. Se o SmartScreen avisar “O Windows protegeu o computador”: **Mais informações → Executar assim mesmo** (o executável não é assinado).
+<details>
+<summary>🪟 <b>Windows</b></summary>
 
-### macOS
+1. Use `win-x64` for most PCs or `win-arm64` for Snapdragon/ARM.
+2. Run `ipod-media-grabber.exe`.
+3. If SmartScreen says *"Windows protected your PC"*, click **More info → Run anyway**. The exe isn't code-signed (yet).
+</details>
 
-1. Use `dist/osx-arm64` (Apple Silicon, M1/M2/M3/M4…) ou `dist/osx-x64` (Intel). Dentro há **`iPod Media Grabber.app`** — arraste para *Aplicativos*.
-2. Na primeira vez, o Gatekeeper bloqueia apps não assinados. Clique com o botão direito → **Abrir** → **Abrir**, ou no Terminal:
+<details>
+<summary>🍎 <b>macOS</b></summary>
+
+1. Use `osx-arm64` (Apple Silicon M1/M2/M3/M4…) or `osx-x64` (Intel). Drag **`iPod Media Grabber.app`** to *Applications*.
+2. Gatekeeper blocks unsigned apps the first time: right-click → **Open** → **Open**, or:
    ```bash
    xattr -dr com.apple.quarantine "/Applications/iPod Media Grabber.app"
    ```
-3. Se o app foi compilado fora de um Mac e o macOS disser que ele “está danificado” ou fechar na hora (Apple Silicon exige assinatura), assine ad-hoc:
+3. If macOS says the app "is damaged" or it closes right away (Apple Silicon requires a signature), sign it ad-hoc:
    ```bash
    codesign --force --deep --sign - "/Applications/iPod Media Grabber.app"
    ```
-   (O `build/publish.sh` já faz isso quando roda num Mac.)
+   (`build/publish.sh` already does this when run on a Mac.)
+</details>
 
-### Linux
+<details>
+<summary>🐧 <b>Linux</b></summary>
 
-1. Use `dist/linux-x64` ou `dist/linux-arm64`.
-2. Dê permissão de execução e rode:
+1. Use `linux-x64` or `linux-arm64`.
+2. Make it executable and run it:
    ```bash
    chmod +x ipod-media-grabber
    ./ipod-media-grabber
    ```
-3. Dependências de sistema (normalmente já presentes em desktops): `libfontconfig1`, `libice6`, `libsm6`, `libx11-6` (Avalonia/X11) e `xdg-utils` (para abrir pastas e o navegador). Debian/Ubuntu:
+3. System libraries (usually already present on desktops): `libfontconfig1 libice6 libsm6 libx11-6 xdg-utils`.
    ```bash
    sudo apt install libfontconfig1 libice6 libsm6 libx11-6 xdg-utils
    ```
-   Em Wayland o app roda via XWayland.
+   On Wayland it runs through XWayland.
+</details>
 
 ---
 
-## Compilar a partir do código
+## ✦ Build from source
 
-Requisitos: **.NET SDK 10** (https://dotnet.microsoft.com/download). Funciona em qualquer um dos três SOs e gera executáveis para todos eles (cross-publish).
+You need the **.NET 10 SDK** ([download](https://dotnet.microsoft.com/download)). Any OS can build for every OS (cross-publish).
 
 ```bash
-# rodar em modo de desenvolvimento
+# run in dev mode
 dotnet run --project src/IpodMediaGrabber
 
-# publicar todos os alvos em ./dist/<rid>
-pwsh ./build/publish.ps1        # Windows (PowerShell 7) ou qualquer SO com pwsh
+# run the tests (offline, no downloads)
+dotnet test
+
+# publish every target to ./dist/<rid>
+pwsh ./build/publish.ps1        # Windows (PowerShell 7) or any OS with pwsh
 ./build/publish.sh              # macOS / Linux (bash)
 
-# ou só alguns
+# or just a few
 ./build/publish.sh osx-arm64 linux-x64
 ```
 
-Comandos `dotnet publish` equivalentes, por SO de destino:
+<details>
+<summary>Plain <code>dotnet publish</code> commands</summary>
 
-| Destino | Comando |
+| Target | Command |
 |---|---|
 | Windows x64 | `dotnet publish src/IpodMediaGrabber -c Release -r win-x64 -o dist/win-x64` |
 | Windows ARM64 | `dotnet publish src/IpodMediaGrabber -c Release -r win-arm64 -o dist/win-arm64` |
@@ -126,140 +177,137 @@ Comandos `dotnet publish` equivalentes, por SO de destino:
 | Linux x64 | `dotnet publish src/IpodMediaGrabber -c Release -r linux-x64 -o dist/linux-x64` |
 | Linux ARM64 | `dotnet publish src/IpodMediaGrabber -c Release -r linux-arm64 -o dist/linux-arm64` |
 
-Ao informar `-r`, o projeto já publica *self-contained* + *single-file* (veja o `.csproj`). Os comandos diretos não montam o `.app` do macOS — use o script para isso.
+Passing `-r` already makes it *self-contained* + *single-file* (see the `.csproj`). These commands don't assemble the macOS `.app` bundle; the scripts do.
+</details>
 
-> **Por que .NET 10 e não .NET 8?** A biblioteca AudibleApi (rmcrackan) só é publicada para `net10.0` desde a série 10.x; a última versão compatível com `net8.0` (9.1.x) é antiga e anterior a mudanças da Audible no fluxo de licenças/registro. Além disso, o suporte do .NET 8 termina em 10/11/2026, enquanto o .NET 10 é LTS até 2028. Avalonia, AAXClean e o restante funcionam igual.
-
----
-
-## Como usar
-
-1. **Pasta de saída** (topo da janela) → *Escolher…*. Fica salva no `config.json`.
-2. **Música**: cole o link → *Adicionar à fila* (ou Enter). Acompanhe na fila (embaixo, à esquerda) e no log (embaixo, à direita). Ao terminar, *Abrir pasta*.
-   - Conteúdo com login: marque *Usar cookies do navegador* e escolha o navegador em que você está logado no YouTube.
-   - Se o YouTube começar a recusar downloads: *Atualizar yt-dlp*.
-3. **Audiolivro**:
-   1. Escolha a **região** da sua conta (ex.: `us` para audible.com, `uk`, `germany`, `brazil`…).
-   2. *Entrar na Audible* → *Abrir no navegador* → faça o login completo na página da Amazon (inclusive código de verificação/captcha, se pedir).
-   3. No fim o navegador mostra um **erro / “página não encontrada” — é o esperado**. Copie a **URL inteira** da barra de endereço (contém `/ap/maplanding` e `openid.oa2.authorization_code=`) e cole no app → *Concluir login*.
-   4. A biblioteca carrega. Marque os livros → *Baixar selecionados*.
-   - A sessão fica salva; na próxima vez o app reconecta sozinho. *Sair* apaga as credenciais deste computador (o dispositivo continua listado em *Conta → Dispositivos* na Amazon e pode ser removido lá).
+> **Why .NET 10?** AudibleApi only ships for `net10.0` since its 10.x series; the last `net8.0` version is older than Audible's recent license/registration changes. Also, .NET 10 is LTS until 2028.
 
 ---
 
-## Onde ficam os dados
+## ✦ How to use
 
-Pasta de dados do app (`ipod-media-grabber/`):
+<sub>UI labels are in Portuguese; the English meaning is in brackets.</sub>
 
-| SO | Caminho |
+1. **Pasta de saída** [output folder], at the top → *Escolher…* [choose]. It's remembered.
+2. **🎵 Música** [music]: paste a link → *Adicionar à fila* [add to queue] (or press Enter). Watch the queue; when it's done hit *Abrir pasta* [open folder].
+   - Artist link? A window opens: tick the releases → *Baixar selecionados* [download selected].
+   - Content that needs a login: *Opções avançadas* [advanced] → *Usar cookies do navegador* [use browser cookies] and pick the browser where you're signed in to YouTube.
+   - If YouTube starts refusing downloads: ⚙️ → *Atualizar yt-dlp* [update yt-dlp].
+3. **📚 Audiolivro** [audiobook]:
+   1. Pick your account's **region** (`us` for audible.com, `uk`, `germany`, `brazil`…).
+   2. *Entrar na Audible* [sign in] → *Abrir no navegador* [open in browser] → complete the Amazon login (including the verification code or captcha if asked).
+   3. At the end the browser shows an **error / "page not found". That's expected!** Copy the **whole URL** from the address bar (it contains `/ap/maplanding` and `openid.oa2.authorization_code=`), paste it into the app → *Concluir login* [finish].
+   4. Your library loads. Tick books → *Baixar selecionados* [download selected].
+   - The session is saved, so next time the app reconnects by itself. *Sair* [sign out] deletes the credentials from this computer. The device stays listed under *Account → Devices* on Amazon, where you can remove it.
+
+---
+
+## ✦ Where your data lives
+
+| OS | Path |
 |---|---|
 | Windows | `%LOCALAPPDATA%\ipod-media-grabber\` |
 | macOS | `~/Library/Application Support/ipod-media-grabber/` |
-| Linux | `~/.local/share/ipod-media-grabber/` (ou `$XDG_DATA_HOME`) |
-
-Conteúdo:
+| Linux | `~/.local/share/ipod-media-grabber/` (or `$XDG_DATA_HOME`) |
 
 ```
-config.json              preferências (pasta de saída, cookies, navegador, região Audible, aba)
-audible-identity.json    tokens do dispositivo Audible registrado (equivalem a uma senha: não compartilhe)
-bin/                     yt-dlp, ffmpeg, ffprobe, deno baixados automaticamente
-cache/                   arquivos temporários de download/decriptação (limpos ao fim de cada job)
-logs/AAAA-MM-DD.log      log diário (o mesmo do painel + detalhes de erros)
+config.json              preferences (output folder, cookies, browser, Audible region, tab, theme)
+audible-identity.json    registered Audible device tokens: encrypted, but treat it like a password
+bin/                     yt-dlp, ffmpeg, ffprobe, deno (auto-downloaded)
+cache/                   temp download/decrypt files (cleaned after each job)
+logs/YYYY-MM-DD.log      daily log (same as the panel + full error details)
 ```
 
-Exemplo de `config.json`:
-
-```json
-{
-  "outputFolder": "C:\\Users\\voce\\Music\\iPod Media Grabber",
-  "useBrowserCookies": false,
-  "cookieBrowser": "firefox",
-  "audibleLocale": "us",
-  "selectedTab": 0
-}
-```
-
-O botão **Dados do app** abre essa pasta.
+⚙️ → *Dados do app* [app data] opens this folder.
 
 ---
 
-## Binários externos (yt-dlp, ffmpeg, deno)
+## ✦ External tools (yt-dlp, ffmpeg, deno)
 
-No primeiro uso da aba Música o app baixa, para o SO/arquitetura atual, e guarda em `bin/`:
+On first use of the Music tab the app downloads, for your OS/architecture, into `bin/`:
 
-| Ferramenta | Fonte |
+| Tool | Source |
 |---|---|
-| yt-dlp | `github.com/yt-dlp/yt-dlp/releases/latest` (`yt-dlp.exe`, `yt-dlp_arm64.exe`, `yt-dlp_macos`, `yt-dlp_linux`, `yt-dlp_linux_aarch64`) |
-| ffmpeg + ffprobe (Windows) | `github.com/yt-dlp/FFmpeg-Builds` (`win64-gpl` / `winarm64-gpl`, ~190 MB uma única vez) |
-| ffmpeg + ffprobe (macOS/Linux) | `ffmpeg.martin-riedl.de` (builds estáticos `amd64` / `arm64`) |
-| deno (opcional) | `github.com/denoland/deno/releases/latest` — runtime JavaScript que o yt-dlp usa para resolver os desafios do YouTube |
+| yt-dlp | `github.com/yt-dlp/yt-dlp/releases/latest` |
+| ffmpeg + ffprobe (Windows) | `github.com/yt-dlp/FFmpeg-Builds` (`win64-gpl` / `winarm64-gpl`, ~190 MB once) |
+| ffmpeg + ffprobe (macOS/Linux) | `ffmpeg.martin-riedl.de` (static `amd64` / `arm64` builds) |
+| deno (optional) | `github.com/denoland/deno/releases/latest`: the JS runtime yt-dlp uses to solve YouTube's challenges |
 
-Se o download falhar, o app tenta usar cópias já instaladas no `PATH` (e em `/opt/homebrew/bin`, `/usr/local/bin` no macOS). Se não houver, o job falha com uma mensagem explicando a **instalação manual**: baixe os executáveis acima e coloque-os na pasta `bin/` (ou instale pelo gerenciador de pacotes: `winget install yt-dlp.yt-dlp Gyan.FFmpeg DenoLand.Deno`, `brew install yt-dlp ffmpeg deno`, `sudo apt install ffmpeg` + yt-dlp do GitHub).
+If that fails, the app falls back to copies on your `PATH` (and `/opt/homebrew/bin`, `/usr/local/bin` on macOS). Otherwise the job fails with manual install instructions: drop the executables in `bin/`, or use `winget install yt-dlp.yt-dlp Gyan.FFmpeg DenoLand.Deno` / `brew install yt-dlp ffmpeg deno` / `sudo apt install ffmpeg` + yt-dlp from GitHub.
 
-Para forçar novo download, apague o arquivo correspondente em `bin/`.
+To force a fresh download, delete the file from `bin/`.
 
 ---
 
-## Solução de problemas
+## ✦ Troubleshooting
 
-| Sintoma | O que fazer |
+| Symptom | Fix |
 |---|---|
-| “URL inválida…” | Use o link completo (`https://…`) de música, vídeo ou playlist. |
-| “A playlist está vazia…” | A playlist não tem itens públicos. Se for privada, ative os cookies do navegador. |
-| “O YouTube exige login…” | Ative *Usar cookies do navegador* com o navegador logado. |
-| Erro ao ler cookies do Chrome/Edge no Windows | Esses navegadores criptografam cookies de forma que programas externos não conseguem ler; feche o navegador e tente de novo, ou faça login no YouTube pelo **Firefox** e escolha `firefox`. |
-| HTTP 403 / formatos faltando no YouTube | *Atualizar yt-dlp*. Confira no log se o deno foi encontrado (`[jsc:deno]`). |
-| “ffmpeg/yt-dlp ausentes…” | Sem internet ou GitHub bloqueado: faça a instalação manual (seção acima). |
-| Login Audible falha | Confira a região (tem que ser a da conta), faça o login até o fim e cole a URL **inteira** da página final. Contas com 2FA funcionam — o código é digitado na página da Amazon. |
-| “A Audible negou a licença…” | O título saiu do catálogo Plus, é de outra conta/região, ou não é baixável. |
-| “Falha ao remover o DRM…” / “arquivo inválido” | Baixe de novo (arquivo corrompido). Se persistir, *Sair* e entrar novamente para renovar o registro do dispositivo. |
-| Qualquer outra coisa | Veja `logs/` na pasta de dados (detalhes completos dos erros). Nenhuma falha de job derruba o app: o job fica como *Falhou* e a fila continua. |
+| *"URL inválida…"* [invalid URL] | Use the full `https://…` link to a song, video, playlist or artist. |
+| *"A playlist está vazia…"* [playlist is empty] | No public items. If it's private, turn on browser cookies. |
+| *"O YouTube exige login…"* [YouTube requires login] | Turn on *Usar cookies do navegador* with a signed-in browser. |
+| Can't read Chrome/Edge cookies on Windows | Those browsers encrypt cookies so other programs can't read them. Close the browser and retry, or sign in to YouTube in **Firefox** and choose `firefox`. |
+| HTTP 403 / missing formats | ⚙️ → *Atualizar yt-dlp*. Check the log for `[jsc:deno]`, which confirms deno was found. |
+| *"ffmpeg/yt-dlp ausentes…"* [missing] | No internet or GitHub blocked: install manually (see above). |
+| Audible login fails | The region must match your account. Finish the whole login and paste the **entire** final URL. 2FA accounts work, since you type the code on Amazon's page. |
+| *"A Audible negou a licença…"* [license denied] | The title left Plus, belongs to another account/region, or isn't downloadable. |
+| *"Falha ao remover o DRM…"* [DRM removal failed] | Download again (corrupted file). If it keeps happening, *Sair* and log in again to renew the device. |
+| On Windows, files won't save to Music/Documents | Windows Security's *Controlled folder access* is on. Allow `ipod-media-grabber.exe` (and `bin/ffmpeg.exe`) or pick another output folder. |
+| Anything else | Check `logs/` in the app data folder. A failed job never crashes the app: it's marked *Falhou* [failed] and the queue moves on. |
 
 ---
 
-## Segurança
+## ✦ Security
 
-- **Tokens da Audible cifrados em repouso.** O `audible-identity.json` é protegido com AES-GCM; a chave-mestra fica no cofre do sistema operacional — **DPAPI** (Windows, atrelado ao seu usuário), **Keychain** (macOS) ou **libsecret** (Linux). Copiar o arquivo para outra máquina/usuário não dá acesso. Sua **senha** da Amazon nunca é salva. Se o sistema não tiver cofre disponível (ex.: Linux headless sem keyring), o app avisa no log e grava em texto puro em vez de impedir o login.
-  - Já tinha feito login antes desta versão? O arquivo antigo é texto puro e só vira cifrado conforme os tokens se renovam. Para cifrar tudo de uma vez, clique em **Sair** e entre de novo.
-- **Segredos nunca vão para o log.** O código de autorização do login, os tokens da Amazon e valores de cookies/senha são removidos (redigidos) antes de qualquer coisa chegar ao arquivo de log.
-- **A chave de decriptação do audiolivro não toca o disco** — a remoção do DRM é feita em memória.
-- **Permissões.** No macOS/Linux o `audible-identity.json`, o `config.json` e os logs são gravados como `0600` (só o dono lê). No Windows, a pasta fica no seu perfil e o token está cifrado por DPAPI.
-- **Falha cedo, não tarde.** O app confere se consegue gravar na pasta de saída **antes** de baixar, e se a gravação final falhar mesmo assim, o M4B já decriptado é preservado (o caminho aparece na mensagem) em vez de ser descartado.
-- **Downloads só por HTTPS, com verificação de integridade.** Todo download é por HTTPS (TLS 1.2/1.3) e uma queda para HTTP por redirecionamento é recusada. O **yt-dlp**, o **deno** e o **ffmpeg do Windows** são conferidos por **SHA-256** contra o checksum oficial da própria release — se não bater, o download é abortado. O ffmpeg de macOS/Linux vem de uma fonte que não publica checksum estável, então é validado por HTTPS + tamanho + teste de execução. A extração dos .zip é protegida contra *zip slip* e tem limite de tamanho (anti *zip bomb*).
+- **Audible tokens encrypted at rest.** `audible-identity.json` uses AES-GCM with the master key in your OS vault: **DPAPI** (Windows), **Keychain** (macOS) or **libsecret** (Linux). Copying the file to another machine or user gets nothing. Your Amazon **password is never stored**. With no vault available (e.g. headless Linux) the app warns in the log and falls back to plain text instead of blocking the login.
+- **Secrets never hit the log.** Auth codes, tokens and cookie/password values are redacted first.
+- **The audiobook decryption key never touches disk.** DRM removal happens in memory.
+- **Tight permissions.** On macOS/Linux the identity, config and logs are `0600`.
+- **Fail early.** The output folder is checked for write access *before* downloading. If the final write still fails, the decrypted M4B is kept and its path is shown.
+- **HTTPS-only, integrity-checked downloads.** TLS 1.2/1.3; HTTP downgrades via redirect are refused. **yt-dlp**, **deno** and **Windows ffmpeg** are verified by **SHA-256** against the official release checksum. macOS/Linux ffmpeg (no stable checksum upstream) is validated by HTTPS + size + a test run. Zip extraction is protected against *zip slip* and *zip bombs*.
 
-**Riscos residuais (seja consciente):**
+<details>
+<summary>Residual risks (good to know)</summary>
 
-- A verificação de checksum protege contra download corrompido/adulterado quando os metadados da release estão íntegros, mas o checksum vem da **mesma origem** (GitHub) do binário — uma invasão completa da conta de origem poderia servir binário e checksum maliciosos juntos. É o mesmo modelo de confiança do próprio `yt-dlp -U`. Os binários ficam em `bin/`, pasta gravável pelo seu usuário — malware rodando como você poderia substituí-los, como em qualquer app que usa ferramentas externas. Mantenha o antivírus ativo.
-- O `audible-identity.json` cifrado continua **utilizável por qualquer programa rodando como o seu usuário nesta máquina** (é assim que o DPAPI/Keychain funciona). A cifragem protege contra cópia do arquivo para outro lugar, não contra malware já rodando na sua conta.
-- A remoção de DRM destina-se a cópia de uso pessoal dos seus próprios audiolivros. Verifique a legislação do seu país.
-
-## Notas técnicas
-
-- **Stack**: .NET 10, Avalonia 12 (Fluent), CommunityToolkit.Mvvm.
-- **Fila** (`Jobs/JobQueue.cs`): `Channel<Job>` com um worker em `Task.Run`; jobs reportam log/progresso/status por um `JobContext` que faz o *marshal* para a UI thread. Exceções viram estado *Falhou* com mensagem amigável; cancelamento mata a árvore de processos (yt-dlp/ffmpeg) ou cancela a operação do AAXClean.
-- **Música** (`Music/MusicJob.cs`): primeiro uma sondagem `yt-dlp --flat-playlist -J` (valida a URL, detecta playlist, conta itens, detecta playlist vazia), depois o download com `--newline` cuja saída é interpretada para progresso por faixa. Argumentos são passados sem shell (`ArgumentList`), e a URL vai depois de `--`.
-- **Audible** (`Audible/`): `EzApiCreator.GetApiAsync` com um `ILoginChoiceEager` que abre o diálogo de login; tokens persistidos em `audible-identity.json`; `GetDownloadLicenseAsync` (ADRM/AAXC, com *fallback* AAX da própria lib), capítulos conferidos via `GetContentMetadataAsync`; `AaxFile.SetDecryptionKey(key, iv)` + `ConvertToMp4aAsync` (cópia sem perdas) + `RelocateMoovAsync`.
-- Conteúdo Widevine/Dolby Atmos não é solicitado — o app pede sempre o AAC-LC com DRM ADRM, que é o que o iPod toca.
+- The checksum comes from the **same origin** (GitHub) as the binary, which is the same trust model as `yt-dlp -U`. `bin/` is writable by your user, so malware running as you could replace those tools, as with any app that uses external tools.
+- The encrypted `audible-identity.json` is still **usable by any program running as your user on this machine**. That's how DPAPI/Keychain work: encryption protects against copying the file elsewhere, not against malware already in your account.
+</details>
 
 ---
 
-## Licença e créditos
+## ✦ Under the hood
 
-Este projeto é licenciado sob a **GNU General Public License v3.0** — veja [`LICENSE`](LICENSE).
+- **Stack:** .NET 10, Avalonia 12 (Fluent + a custom glass/aqua theme, dark & light), CommunityToolkit.Mvvm.
+- **Queue** (`Jobs/JobQueue.cs`): `Channel<Job>` + worker on `Task.Run`; jobs report log/progress/state through a `JobContext` marshalled to the UI thread. Exceptions become a *failed* state with a friendly message; cancel kills the whole process tree (yt-dlp/ffmpeg) or cancels AAXClean.
+- **Music** (`Music/MusicJob.cs`, `Music/TrackTags.cs`): `yt-dlp --flat-playlist -J` probe (validates the URL, detects playlist/album/artist, counts items), then per-item downloads (`--playlist-items N`, 2 in parallel) with `--print-to-file` metadata. Tags are resolved afterwards: artist/title split, album artist vote (≥75% → that artist, otherwise *Various Artists*), then an ffmpeg stream-copy retag + album cover. Arguments go through `ArgumentList` (no shell), with the URL after `--`.
+- **Discography:** the channel's `/releases` tab → each release probed (4 in parallel), deduped, singles already contained in albums pre-unticked → picker → each release runs as an album job.
+- **Audible** (`Audible/`): `EzApiCreator.GetApiAsync` with an `ILoginChoiceEager` that opens the login dialog; `GetDownloadLicenseAsync` (ADRM/AAXC, AAX fallback), chapters from `GetContentMetadataAsync`; `AaxFile.SetDecryptionKey(key, iv)` + `ConvertToMp4aAsync` (lossless) + `RelocateMoovAsync`. Widevine/Dolby Atmos is never requested; the app always asks for AAC-LC, which plays everywhere.
 
-A parte de Audible é construída sobre as bibliotecas open source do ecossistema **[Libation](https://github.com/rmcrackan/Libation)** (GPL-3.0), de **rmcrackan** e **Mbucari** e colaboradores — muito obrigado. Este app usa as bibliotecas diretamente (via NuGet), sem executar o Libation; a lógica de achatamento de capítulos e de tags segue a do Libation.
+---
 
-| Componente | Uso | Licença |
+## ✦ License & credits
+
+Licensed under the **GNU General Public License v3.0**. See [`LICENSE`](LICENSE).
+
+The Audible side is built on the open-source libraries of the **[Libation](https://github.com/rmcrackan/Libation)** ecosystem (GPL-3.0) by **rmcrackan**, **Mbucari** and contributors. Huge thanks! This app uses the libraries directly (via NuGet), without running Libation; chapter flattening and tagging follow Libation's logic.
+
+| Component | Used for | License |
 |---|---|---|
-| [AudibleApi](https://github.com/rmcrackan/AudibleApi) (rmcrackan) | login, biblioteca, licença/chaves de download | **AGPL-3.0** |
-| [AAXClean](https://github.com/Mbucari/AAXClean) (Mbucari) | decriptação AAX/AAXC → M4B, capítulos, tags MP4 | GPL-3.0 |
-| [Libation](https://github.com/rmcrackan/Libation) | referência de implementação | GPL-3.0 |
-| [Avalonia UI](https://avaloniaui.net/) | interface | MIT |
+| [AudibleApi](https://github.com/rmcrackan/AudibleApi) | login, library, download license/keys | **AGPL-3.0** |
+| [AAXClean](https://github.com/Mbucari/AAXClean) | AAX/AAXC → M4B, chapters, MP4 tags | GPL-3.0 |
+| [Libation](https://github.com/rmcrackan/Libation) | reference implementation | GPL-3.0 |
+| [Avalonia UI](https://avaloniaui.net/) | UI | MIT |
 | [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) | MVVM | MIT |
-| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | download do YouTube (binário externo, baixado em tempo de execução) | Unlicense |
-| [FFmpeg](https://ffmpeg.org/) | conversão/tags (binário externo; builds GPL) | GPL |
-| [Deno](https://deno.com/) | runtime JS para o yt-dlp (binário externo) | MIT |
+| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | YouTube downloads (external binary, fetched at runtime) | Unlicense |
+| [FFmpeg](https://ffmpeg.org/) | conversion/tagging (external binary, GPL builds) | GPL |
+| [Deno](https://deno.com/) | JS runtime for yt-dlp (external binary) | MIT |
 
-**Sobre a AGPL**: a AudibleApi é AGPL-3.0. A GPLv3 (seção 13) permite combinar o programa com código AGPLv3; o conjunto é distribuído sob a GPL-3.0, e a parte da AudibleApi continua regida pela AGPL-3.0 (inclusive a obrigação de oferecer o código-fonte se uma versão modificada dela for oferecida a usuários pela rede). Ao redistribuir binários deste app, disponibilize o código-fonte correspondente.
+**About the AGPL:** AudibleApi is AGPL-3.0. GPLv3 §13 allows combining with AGPLv3 code; the whole is distributed under GPL-3.0 and the AudibleApi part remains under AGPL-3.0 (including offering source if a modified version of it is offered to users over a network). If you redistribute binaries, make the corresponding source available.
 
-Este projeto não é afiliado a Audible, Amazon, Google/YouTube ou Apple. iPod e iTunes são marcas da Apple Inc.
+Not affiliated with Audible, Amazon, Google/YouTube or Apple. iPod and iTunes are trademarks of Apple Inc. The name is a nod to the era. The files work anywhere.
+
+<div align="center">
+<br/>
+<sub>✧ made with glossy gradients, nostalgia and 320 kbps ✧</sub><br/>
+<sub>🎧 &nbsp;·:*¨¨*:·.·:*¨¨*:· &nbsp;🎧</sub>
+</div>

@@ -1,0 +1,76 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="using:IpodMediaGrabber.Views"
+        x:Class="IpodMediaGrabber.Views.ReleasePickerWindow"
+        x:DataType="v:ReleasePickerWindow"
+        Title="Escolher lançamentos"
+        Icon="/Assets/icon.png"
+        Width="680" Height="720" MinWidth="520" MinHeight="460"
+        FontFamily="{StaticResource AeroFontFamily}"
+        Background="{DynamicResource AeroBaseBrush}"
+        WindowStartupLocation="CenterOwner">
+  <Panel>
+    <Panel Opacity="{DynamicResource AeroBackdropIntensity}" IsHitTestVisible="False">
+      <Border Background="{DynamicResource AeroSkyBrush}" />
+      <Border Background="{DynamicResource AeroSunBrush}" />
+      <Ellipse Width="260" Height="260" Fill="{DynamicResource BokehCyanBrush}"
+               HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-60,-60,0,0">
+        <Ellipse.Effect><BlurEffect Radius="50" /></Ellipse.Effect>
+      </Ellipse>
+      <Ellipse Width="200" Height="200" Fill="{DynamicResource BokehLimeBrush}"
+               HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-30,-40">
+        <Ellipse.Effect><BlurEffect Radius="46" /></Ellipse.Effect>
+      </Ellipse>
+    </Panel>
+
+    <ContentControl Theme="{StaticResource GlassCard}" Padding="22" Margin="18">
+      <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="12">
+        <TextBlock Grid.Row="0" Classes="h1" Text="{Binding Heading}" />
+        <TextBlock Grid.Row="1" Classes="hint"
+                   Text="Marque o que você quer baixar. Singles cujas músicas já estão em um álbum vêm desmarcados. Cada lançamento vai para Artista/Álbum, com a capa do álbum." />
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
+          <Button Content="Marcar todos" Click="OnAll" Padding="12,5" FontSize="12" />
+          <Button Content="Desmarcar" Click="OnNone" Padding="12,5" FontSize="12" />
+          <Button Content="Só álbuns e EPs" Click="OnAlbumsOnly" Padding="12,5" FontSize="12" />
+          <Button Content="Sugeridos" Click="OnSuggested" Padding="12,5" FontSize="12" />
+        </StackPanel>
+
+        <ContentControl Grid.Row="3" Theme="{StaticResource GlassWell}">
+          <ListBox ItemsSource="{Binding Rows}" Background="Transparent" SelectionMode="Single">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="v:ReleaseRow">
+                <Grid ColumnDefinitions="Auto,Auto,*" VerticalAlignment="Center">
+                  <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected}" VerticalAlignment="Center" />
+                  <Border Grid.Column="1" Width="48" Height="48" CornerRadius="8" ClipToBounds="True" Margin="2,0,12,0"
+                          Background="#1FFFFFFF" BorderBrush="{DynamicResource GlassStrokeBrush}" BorderThickness="1">
+                    <Panel>
+                      <PathIcon Data="{StaticResource IconNote}" Width="20" Height="20" Foreground="{DynamicResource AccentTextBrush}" />
+                      <Image Source="{Binding Cover}" Stretch="UniformToFill"
+                             IsVisible="{Binding Cover, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    </Panel>
+                  </Border>
+                  <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="2">
+                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                    <TextBlock Text="{Binding Details}" Classes="hint" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </ContentControl>
+
+        <Grid Grid.Row="4" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+          <TextBlock Grid.Column="0" Text="{Binding Summary}" Classes="hint" VerticalAlignment="Center" />
+          <Button Grid.Column="1" Content="Cancelar" Click="OnCancel" IsCancel="True" />
+          <Button Grid.Column="2" Classes="accent pill" Click="OnOk" IsDefault="True" IsEnabled="{Binding HasSelection}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <PathIcon Data="{StaticResource IconDownload}" Width="16" Height="16" Foreground="{DynamicResource BtnAccentTextBrush}" />
+              <TextBlock Text="Baixar selecionados" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </Grid>
+      </Grid>
+    </ContentControl>
+  </Panel>
+</Window>

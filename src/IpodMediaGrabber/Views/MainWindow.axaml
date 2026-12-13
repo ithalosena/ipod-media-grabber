@@ -105,8 +105,8 @@
             <StackPanel Spacing="16" VerticalAlignment="Top" DataContext="{Binding Music}" x:DataType="vm:MusicTabViewModel">
               <TextBlock Classes="h1" Text="YouTube / YouTube Music → MP3 320 kbps" />
               <TextBlock Classes="hint"
-                         Text="Cole o link de uma música, vídeo ou playlist — o tipo é detectado sozinho."
-                         ToolTip.Tip="Saída: MP3 320 kbps (ID3v2.3) com capa quadrada, título, artista, álbum, nº da faixa (em playlist) e ano. Playlist vira subpasta; item único vai direto na pasta de saída. Link de música aberto dentro de playlist (watch?v=…&amp;list=…) baixa só a música; para a playlist inteira use o link …/playlist?list=…" />
+                         Text="Cole o link de uma música, álbum, playlist ou artista (discografia) — o tipo é detectado sozinho."
+                         ToolTip.Tip="Saída: MP3 320 kbps (ID3v2.3) com capa quadrada, título, artista, álbum, nº da faixa (em playlist) e ano. Álbum/playlist vira subpasta (playlist também gera um .m3u8 para importar no iTunes); link de artista baixa a discografia em Artista/Álbum; item único vai direto na pasta de saída. Álbuns com participações ficam agrupados (artista do álbum). Link de música aberto dentro de playlist (watch?v=…&amp;list=…) baixa só a música; para a playlist inteira use o link …/playlist?list=…" />
 
               <!-- hero input + primary action -->
               <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">

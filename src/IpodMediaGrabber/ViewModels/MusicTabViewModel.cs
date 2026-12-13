@@ -63,7 +63,7 @@ public partial class MusicTabViewModel : ObservableObject
         }
 
         foreach (var u in urls)
-            _main.Queue.Enqueue(new MusicJob(u, folder, UseCookies ? CookieBrowser : null));
+            _main.Queue.Enqueue(new MusicJob(u, folder, UseCookies ? CookieBrowser : null, _main.ShowReleasePicker));
         Url = "";
     }
 

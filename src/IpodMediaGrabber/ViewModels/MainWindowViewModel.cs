@@ -30,6 +30,9 @@ public partial class MainWindowViewModel : ObservableObject
     /// <summary>Set by the view: shows the Audible login dialog for a URL and returns the pasted response URL (or null).</summary>
     public Func<string, Task<string?>>? ShowAudibleLogin { get; set; }
 
+    /// <summary>Artist name + releases → indexes to download (null = canceled). Set by the view.</summary>
+    public Func<string, IReadOnlyList<IpodMediaGrabber.Music.ReleaseChoice>, Task<IReadOnlyList<int>?>>? ShowReleasePicker { get; set; }
+
     public MainWindowViewModel()
     {
         Config = AppConfig.Load();

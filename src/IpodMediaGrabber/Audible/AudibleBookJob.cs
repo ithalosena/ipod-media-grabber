@@ -359,7 +359,7 @@ public sealed partial class AudibleBookJob : Job
         return chapters;
     }
 
-    private static List<ApiChapter> Flatten(IEnumerable<ApiChapter> chapters, string sep)
+    internal static List<ApiChapter> Flatten(IEnumerable<ApiChapter> chapters, string sep)
     {
         var result = new List<ApiChapter>();
         foreach (var c in chapters)
@@ -391,7 +391,7 @@ public sealed partial class AudibleBookJob : Job
         return result;
     }
 
-    private static string UniquePath(string path)
+    internal static string UniquePath(string path)
     {
         if (!File.Exists(path))
             return path;

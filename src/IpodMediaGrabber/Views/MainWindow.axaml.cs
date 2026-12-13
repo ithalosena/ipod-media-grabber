@@ -29,6 +29,8 @@ public partial class MainWindow : Window
         {
             vm.PickFolder = PickFolderAsync;
             vm.ShowAudibleLogin = url => Dispatcher.UIThread.InvokeAsync(() => new LoginWindow(url).ShowDialog<string?>(this));
+            vm.ShowReleasePicker = (artist, choices) => Dispatcher.UIThread.InvokeAsync(
+                () => new ReleasePickerWindow(artist, choices).ShowDialog<IReadOnlyList<int>?>(this));
         }
     }
 
